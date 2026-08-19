@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from 'react'
+import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { Mail, Github, Linkedin, Gamepad, MessageSquare, Send } from 'lucide-react'
+import Mascot from '../components/Mascot'
+import { contactLinks, npcDialogOptions } from '../data/projects'
+import { sfx } from '../lib/sfx'
+
+const icons: Record<string, React.ReactNode> = {
+  Email: <Mail className="size-4" />,
+  GitHub: <Github className="size-4" />,
+  LinkedIn: <Linkedin className="size-4" />,
+  'itch.io': <Gamepad className="size-4" />,
+}
+
+const INTRO_LINE = 'A wild SARTHAK appeared! He looks hirable and ready to build games. What will you do?'
+
+export default function Contact() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-100px' })
+  const [typedChars, setTypedChars] = useState(0)
+  const [selectedDialog, setSelectedDialog] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!inView) return
+    let i = 0
+    const t = setInterval(() => {
+      i++
+      setTypedChars(i)
+      if (i % 5 === 0) sfx.dialogue()
+      if (i >= INTRO_LINE.length) clearInterval(t)
+    }, 22)
+    return () => clearInterval(t)
+  }, [inView])
+
+  const activeOption = npcDialogOptions.find((o) => o.id === selectedDialog)
+
+  return (
+    <section id="contact" ref={ref} className="relative mx-auto max-w-4xl scroll-mt-24 px-5 py-24">
+      {/* Header */}
+      <div className="mb-10 text-center">
+        <div className="font-mono2 text-xs font-bold tracking-[0.35em] text-[hsl(var(--coral))]">
+          // FINAL BOSS: THE INBOX
+        </div>
+        <h2 className="mt-2 font-display text-4xl font-extrabold sm:text-6xl">NPC ENCOUNTER</h2>
+        <p className="mt-2 text-sm font-medium text-[hsl(var(--ink-soft))]">
+          Initiate dialogue tree or select an action command below.
+        </p>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-100px' }}
+        className="relative"
+      >
+        {/* Mascot hanging out above the battle dialog */}
+        <div className="absolute -top-16 right-4 z-10 hidden sm:block">
+          <Mascot />
+        </div>
+
+        {/* Holo Tactical Battle / Dialogue Box */}
+        <div className="holo scanlines rounded-2xl p-6 pt-9 sm:p-10 sm:pt-12">
+          <div className="mb-2 flex items-center justify-between border-b border-[hsl(var(--teal)/0.3)] pb-2 font-mono2 text-xs tracking-widest opacity-80">
+            <span>!! BATTLE TURN: 01 // ENCOUNTER ACTIVE !!</span>
+            <span className="text-[hsl(var(--mustard))]">HP: 100% · READY</span>
+          </div>
+
+          {/* Typewriter Prompt */}
+          <p className="caret min-h-14 font-mono2 text-base leading-relaxed text-[hsl(var(--teal-glow))] sm:text-xl">
+            {INTRO_LINE.slice(0, typedChars)}
+          </p>
+
+          {/* Interactive Dialogue Choices */}
+          <div className="mt-6 border-t border-[hsl(var(--teal)/0.25)] pt-4">
+            <div className="font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--mustard))]">
+              ▸ SELECT DIALOGUE PROMPT:
+            </div>
+
+            <div className="mt-3 grid gap-2">
+              {npcDialogOptions.map((opt) => (
+                <button
+                  key={opt.id}
+                  onClick={() => {
+                    sfx.dialogue()
+                    setSelectedDialog(opt.id)
+                  }}
+                  className={`rounded-xl border p-3 text-left font-mono2 text-xs transition-all ${
+                    selectedDialog === opt.id
+                      ? 'border-[hsl(var(--teal))] bg-[hsl(228_45%_18%)] text-white shadow-md'
+                      : 'border-[hsl(var(--teal)/0.3)] bg-[hsl(228_45%_10%)] text-[hsl(var(--teal-glow))] hover:border-[hsl(var(--teal))] hover:bg-[hsl(228_45%_14%)]'
+                  }`}
+                >
+                  <span className="font-bold">{opt.choice}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Active Dialogue Response Box */}
+            <AnimatePresence>
+              {activeOption && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="mt-4 rounded-xl border-2 border-[hsl(var(--coral))] bg-[hsl(228_45%_14%)] p-4 text-left font-mono2"
+                >
+                  <div className="flex items-center gap-2 text-xs font-bold text-[hsl(var(--coral))]">
+                    <MessageSquare className="size-3.5" /> SARTHAK REPLIES:
+                  </div>
+                  <p className="mt-1 text-sm text-[hsl(var(--paper))] leading-relaxed">
+                    {activeOption.response}
+                  </p>
+                  <a
+                    href={activeOption.actionHref}
+                    target={activeOption.actionHref.startsWith('http') ? '_blank' : undefined}
+                    rel="noreferrer"
+                    onClick={() => sfx.coin()}
+                    className="sticker-sm sticker-hover sticker-press mt-3 inline-flex items-center gap-2 rounded-lg bg-[hsl(var(--coral))] px-4 py-2 text-xs font-bold text-white"
+                  >
+                    <Send className="size-3.5" /> {activeOption.actionText}
+                  </a>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Action Command Links */}
+          <div className="mt-8 border-t border-[hsl(var(--teal)/0.25)] pt-6">
+            <div className="mb-3 font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--paper))]">
+              ▸ DIRECT CHANNELS / TRANSMITTERS:
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {contactLinks.map((link, i) => (
+                <motion.a
+                  key={link.label}
+                  href={link.value}
+                  target={link.value.startsWith('http') ? '_blank' : undefined}
+                  rel="noreferrer"
+                  onMouseEnter={() => sfx.hover()}
+                  onClick={() => sfx.coin()}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.6 + i * 0.08 }}
+                  className="group flex items-center gap-3 rounded-xl border-2 border-[hsl(var(--teal)/0.5)] bg-[hsl(228_45%_12%)] px-4 py-3 font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--teal-glow))] transition-all hover:border-[hsl(var(--teal))] hover:bg-[hsl(228_45%_16%)]"
+                >
+                  <span className="text-[hsl(var(--mustard))]">▸</span>
+                  {icons[link.label]}
+                  <div>
+                    <span className="block text-sm">{link.label.toUpperCase()}</span>
+                    <span className="text-[10px] font-normal text-[hsl(var(--teal-glow)/0.65)]">{link.desc}</span>
+                  </div>
+                  <span className="ml-auto opacity-0 transition-opacity group-hover:opacity-100 text-[hsl(var(--coral))] font-bold">
+                    ◂
+                  </span>
+                </motion.a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  )
+}
