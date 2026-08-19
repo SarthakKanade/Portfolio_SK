@@ -2,7 +2,9 @@ import { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion'
 import { MapPin, Sparkles, Terminal, FileCode, Cpu } from 'lucide-react'
 import Mascot from '../components/Mascot'
+import PhotoFrame from '../components/PhotoFrame'
 import heroMap from '../assets/art/hero-map.jpg'
+import photoFormal from '../assets/art/photo-formal.jpeg'
 import { sfx } from '../lib/sfx'
 
 const TICKER = 'GAMEPLAY PROGRAMMING ✦ UNITY & C# ✦ 2D & 3D PROTOTYPES ✦ MECHANICS & GAME FEEL ✦ BUILDING PROJECTS ✦ PASSIONATE GAME DEV ✦ '
@@ -48,23 +50,33 @@ export default function Hero() {
             transition={{ delay: 0.15, type: 'spring', bounce: 0.4 }}
             className="sticker w-full max-w-2xl rounded-2xl bg-[hsl(var(--paper))] p-6 sm:p-9"
           >
-            {/* Status Badges */}
-            <div className="mb-4 flex flex-wrap items-center gap-2 font-mono2 text-[11px] font-bold tracking-wider">
-              <span className="sticker-sm flex items-center gap-1.5 rounded-lg bg-[hsl(var(--teal))] px-2.5 py-1 text-[hsl(var(--ink))]">
-                <Cpu className="size-3.5" /> GAME DEVELOPER
-              </span>
-              <span className="sticker-sm flex items-center gap-1 rounded-lg bg-[hsl(var(--mustard))] px-2.5 py-1 text-[hsl(var(--ink))]">
-                <Sparkles className="size-3.5" /> OPEN FOR WORK & PROJECTS
-              </span>
-              <span className="sticker-sm flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[hsl(var(--ink))]">
-                <MapPin className="size-3.5 text-[hsl(var(--coral))]" /> SPAWN POINT
-              </span>
-            </div>
+            {/* Header: Badges & Name + Developer Photo Frame */}
+            <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex-1">
+                {/* Status Badges */}
+                <div className="mb-4 flex flex-wrap items-center gap-2 font-mono2 text-[11px] font-bold tracking-wider">
+                  <span className="sticker-sm flex items-center gap-1.5 rounded-lg bg-[hsl(var(--teal))] px-2.5 py-1 text-[hsl(var(--ink))]">
+                    <Cpu className="size-3.5" /> GAME DEVELOPER
+                  </span>
+                  <span className="sticker-sm flex items-center gap-1 rounded-lg bg-[hsl(var(--mustard))] px-2.5 py-1 text-[hsl(var(--ink))]">
+                    <Sparkles className="size-3.5" /> OPEN FOR WORK & PROJECTS
+                  </span>
+                  <span className="sticker-sm flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[hsl(var(--ink))]">
+                    <MapPin className="size-3.5 text-[hsl(var(--coral))]" /> SPAWN POINT
+                  </span>
+                </div>
 
-            <h1 className="font-display text-5xl font-extrabold leading-[0.92] tracking-tight sm:text-7xl">
-              SARTHAK<br />
-              <span className="text-[hsl(var(--coral))]">KANADE</span>
-            </h1>
+                <h1 className="font-display text-5xl font-extrabold leading-[0.92] tracking-tight sm:text-7xl">
+                  SARTHAK<br />
+                  <span className="text-[hsl(var(--coral))]">KANADE</span>
+                </h1>
+              </div>
+
+              {/* Developer Photo Frame */}
+              <div className="self-center sm:self-start shrink-0 pt-1 sm:pt-0">
+                <PhotoFrame src={photoFormal} />
+              </div>
+            </div>
 
             <p className="mt-4 max-w-lg text-base font-semibold leading-relaxed text-[hsl(var(--ink-soft))] sm:text-lg">
               Game developer who loves making games and building gameplay prototypes in my free time. Passionate about Unity, C# scripting, and creating responsive, fun-to-play mechanics.

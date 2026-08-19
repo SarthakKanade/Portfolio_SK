@@ -19,6 +19,7 @@ import {
   type GearItem,
   type CharacterTrait,
 } from '../data/projects'
+import photoFormal from '../assets/art/photo-formal.jpeg'
 import { sfx } from '../lib/sfx'
 
 function useTypewriter(text: string, start: boolean, speed = 18) {
@@ -80,8 +81,12 @@ export default function CharacterSheet() {
 
                 {/* Profile Header */}
                 <div className="mt-3 flex items-center gap-4 border-b-2 border-[hsl(var(--ink))] pb-4">
-                  <div className="sticker-sm grid size-14 shrink-0 place-items-center rounded-xl bg-[hsl(var(--mustard))] font-display text-2xl font-extrabold text-[hsl(var(--ink))]">
-                    SK
+                  <div className="sticker-sm size-14 shrink-0 overflow-hidden rounded-xl border-2 border-[hsl(var(--ink))] bg-[hsl(var(--mustard))]">
+                    <img
+                      src={photoFormal}
+                      alt="Sarthak Kanade"
+                      className="size-full object-cover object-top"
+                    />
                   </div>
                   <div>
                     <h2 className="font-display text-2xl font-extrabold leading-none">SARTHAK KANADE</h2>
