@@ -86,7 +86,7 @@ export default function CharacterSheet() {
                   <div>
                     <h2 className="font-display text-2xl font-extrabold leading-none">SARTHAK KANADE</h2>
                     <div className="mt-1 font-mono2 text-xs font-bold text-[hsl(var(--coral))]">
-                      CLASS: GAMEPLAY & SYSTEMS DEV · LVL.22
+                      ROLE: GAMEPLAY & SYSTEMS PROGRAMMER
                     </div>
                   </div>
                 </div>
@@ -266,7 +266,7 @@ export default function CharacterSheet() {
               'TACTILE GAME FEEL',
               'PROBLEM SOLVER',
               'FAST PROTOTYPER',
-              'UNITY 6 / PHYSX',
+              'UNITY & PHYSX',
               'CLEAN CODEBASE',
             ].map((tag) => (
               <span

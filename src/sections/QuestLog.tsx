@@ -18,7 +18,7 @@ export default function QuestLog() {
         </div>
         <h2 className="mt-2 font-display text-4xl font-extrabold sm:text-6xl">CAMPAIGN LOG</h2>
         <p className="mt-2 max-w-lg text-sm font-medium text-[hsl(var(--ink-soft))]">
-          An authentic development journey: from first C# scripts in Guardian's Oath to 13+ state HFSM Metroidvanias and authoritative multiplayer Netcode in Shootopia.
+          An authentic development journey: from first C# scripts in Guardian's Oath to modular HFSM Metroidvanias and authoritative multiplayer Netcode in Shootopia.
         </p>
       </div>
 
@@ -71,10 +71,10 @@ export default function QuestLog() {
                   {quest.desc}
                 </p>
 
-                {/* Stat Boost / EXP Earned */}
+                {/* Core Architectural Milestone */}
                 <div className="mt-3.5 flex items-center gap-1.5 rounded-lg border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper))] px-3 py-1.5 font-mono2 text-[11px] font-bold text-[hsl(var(--ink))]">
                   <Award className="size-3.5 text-[hsl(var(--coral))]" />
-                  <span>XP REWARD: {quest.statBoost}</span>
+                  <span>CORE MILESTONE: {quest.statBoost}</span>
                 </div>
               </div>
             </motion.div>

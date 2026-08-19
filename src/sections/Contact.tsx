@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Mail, Github, Linkedin, Gamepad, MessageSquare, Send } from 'lucide-react'
+import { Mail, Github, Linkedin, MessageSquare, Send } from 'lucide-react'
 import Mascot from '../components/Mascot'
 import { contactLinks, npcDialogOptions } from '../data/projects'
 import { sfx } from '../lib/sfx'
 
 const icons: Record<string, React.ReactNode> = {
   Email: <Mail className="size-4" />,
-  GitHub: <Github className="size-4" />,
   LinkedIn: <Linkedin className="size-4" />,
-  'itch.io': <Gamepad className="size-4" />,
+  GitHub: <Github className="size-4" />,
 }
 
 const INTRO_LINE = 'A wild SARTHAK appeared! He looks hirable and ready to build games. What will you do?'
@@ -53,13 +52,15 @@ export default function Contact() {
         viewport={{ once: true, margin: '-100px' }}
         className="relative"
       >
-        {/* Mascot hanging out above the battle dialog */}
-        <div className="absolute -top-16 right-4 z-10 hidden sm:block">
-          <Mascot />
+        {/* Mascot companion positioned cleanly to the side without chatbox */}
+        <div className="pointer-events-none absolute -top-20 -right-12 sm:-right-24 md:-right-36 lg:-right-48 xl:-right-56 z-20 hidden md:block">
+          <div className="pointer-events-auto scale-90 lg:scale-100">
+            <Mascot showDialogue={false} />
+          </div>
         </div>
 
         {/* Holo Tactical Battle / Dialogue Box */}
-        <div className="holo scanlines rounded-2xl p-6 pt-9 sm:p-10 sm:pt-12">
+        <div className="holo scanlines rounded-2xl p-6 sm:p-10">
           <div className="mb-2 flex items-center justify-between border-b border-[hsl(var(--teal)/0.3)] pb-2 font-mono2 text-xs tracking-widest opacity-80">
             <span>!! BATTLE TURN: 01 // ENCOUNTER ACTIVE !!</span>
             <span className="text-[hsl(var(--mustard))]">HP: 100% · READY</span>
@@ -129,7 +130,7 @@ export default function Contact() {
             <div className="mb-3 font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--paper))]">
               ▸ DIRECT CHANNELS / TRANSMITTERS:
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-3">
               {contactLinks.map((link, i) => (
                 <motion.a
                   key={link.label}

@@ -4,10 +4,10 @@
 // ============================================================================
 
 import coverShootopia from '../assets/art/project-shootopia.jpg'
-import coverBravery from '../assets/art/project-bravery.jpg'
-import coverGalaxyStrike from '../assets/art/project-galaxy-strike.jpg'
-import coverRoyalRun from '../assets/art/project-royal-run.jpg'
-import coverGuardiansOath from '../assets/art/project-guardians-oath.jpg'
+import coverBravery from '../assets/art/bravery.png'
+import coverGalaxyStrike from '../assets/art/GalaxyStrike.png'
+import coverRumbleRun from '../assets/art/RumbleRun.png'
+import coverGuardiansOath from '../assets/art/GardiansOath.png'
 
 export type Project = {
   id: string
@@ -87,11 +87,11 @@ export const projects: Project[] = [
     role: 'Gameplay & Systems Programmer',
     year: '2025',
     cover: coverBravery,
-    tagline: 'Advanced 2D Metroidvania prototype with 13+ state HFSM combat, ballistic parabolic sword throws, and XOR-encrypted persistence.',
+    tagline: 'Advanced 2D Metroidvania prototype with modular HFSM combat, ballistic parabolic sword throws, and XOR-encrypted persistence.',
     description:
-      'An advanced 2D Metroidvania Action-RPG prototype built by following and expanding upon comprehensive course architecture to master complex game systems: a modular 13+ state hierarchical finite state machine, component-based entity architecture, kinematic ballistic trajectories, and ScriptableObject-driven data containers.',
+      'An advanced 2D Metroidvania Action-RPG prototype built by following and expanding upon comprehensive course architecture to master complex game systems: a modular hierarchical finite state machine, component-based entity architecture, kinematic ballistic trajectories, and ScriptableObject-driven data containers.',
     built: [
-      'Hierarchical Finite State Machine (HFSM) Combat: Decoupled FSM controlling 13+ player states (combo chaining, air combat, wall jumps/slides, counter-attacks, domain expansion) and multi-tiered boss AI with predictive spellcasting and parry windows (ICounterable, IDamageable).',
+      'Hierarchical Finite State Machine (HFSM) Combat: Decoupled FSM controlling player states (combo chaining, air combat, wall jumps/slides, counter-attacks, domain expansion) and multi-tiered boss AI with predictive spellcasting and parry windows (ICounterable, IDamageable).',
       'Physics-Driven Ballistic Trajectory & Skill Engine: ScriptableObject skill tree powering 5 skill archetypes, featuring real-time kinematic parabolic trajectory prediction for recallable/bouncing swords, time-slowing Domain Expansions, Time Echo decoys, and rewind Crystal Shards.',
       'Layered Stat, Resistance & Tri-Elemental Pipeline: Attribute engine (Strength, Agility, Intelligence, Vitality) computing diminishing-return armor mitigation curves (capped at 85%), evasion/crit scaling, and tri-elemental reactions (Fire burn, Ice freeze/slow, Lightning shock).',
       'Modular Inventory, Equipment, Crafting & Economy: Event-driven inventory supporting equipment slots with automatic stat hooks, Blacksmith recipe crafting with preview validation, Merchant buying/selling, storage containers, and quick-item hotbars.',
@@ -115,7 +115,7 @@ export const projects: Project[] = [
       'Git LFS',
     ],
     outcome:
-      'Feature-complete vertical slice prototype stage with playable multi-level progression, interactive NPC/quest pipelines, and fully implemented multi-phase boss encounters.',
+      'Feature-complete vertical slice prototype stage with playable multi-dungeon progression, interactive NPC/quest pipelines, and fully implemented multi-phase boss encounters.',
     github: 'https://github.com/SarthakKanade/GameDev-Quest-2D',
   },
 
@@ -139,7 +139,7 @@ export const projects: Project[] = [
       '6-DOF Kinematic Flight Controls & Viewport Clamping: Responsive starfighter movement using Unity New Input System, horizontal/vertical bounding clamps (Mathf.Clamp) to restrict flight inside camera viewport, and dual-axis pitch/roll torque interpolation (Quaternion.Lerp).',
       'Screen-to-World Convergent Particle Ballistics: Dual-cannon targeting system bridging 2D crosshairs with 3D particle emitters via Camera.main.ScreenToWorldPoint and dynamic Quaternion.LookRotation alignment, leveraging OnParticleCollision callbacks for performant hit detection.',
       'Proximity-Driven Enemy AI & Ballistic Threat Engine: Modular enemy combatants featuring distance-triggered detection rings, predictive lead tracking (LookAt), cooldown-regulated firing routines, and layered destruction VFX lifecycle management.',
-      'Cinematic Timeline Narrative & Decoupled HUD: Synchronized procedural level progression using Unity Timeline playable assets with Signal Emitters/Receivers for dialogue subtitles and wave triggers, paired with Observer UnityEvent<float> health dispatching for dynamic UI fill bars.',
+      'Cinematic Timeline Narrative & Decoupled HUD: Synchronized procedural stage progression using Unity Timeline playable assets with Signal Emitters/Receivers for dialogue subtitles and wave triggers, paired with Observer UnityEvent<float> health dispatching for dynamic UI fill bars.',
     ],
     challenge:
       'Fixed parallax drift & laser disparity on high-speed spline banking turns by calculating a real-time world-space focal point (P_target = ScreenToWorldPoint(x, y, d_target)) and applying dynamic per-frame angular correction (v = P_target - P_emitter) to each laser hardpoint Quaternion.LookRotation, ensuring pinpoint laser convergence and zero hit registration drift.',
@@ -162,10 +162,10 @@ export const projects: Project[] = [
     github: 'https://github.com/SarthakKanade/Galaxy_Strike',
   },
 
-  // ---------- 04: COMPLETED 3D RUNNER PROTOTYPE - ROYAL RUN (RUMBLE RUN) ----------
+  // ---------- 04: COMPLETED 3D RUNNER PROTOTYPE - RUMBLE RUN ----------
   {
-    id: 'royal-run',
-    title: 'ROYAL RUN',
+    id: 'rumble-run',
+    title: 'RUMBLE RUN',
     status: 'COMPLETED',
     questType: 'MECHANIC LAB',
     category: '3D',
@@ -173,13 +173,13 @@ export const projects: Project[] = [
     engine: 'Unity 6 (URP 3D)',
     role: 'Gameplay & Physics Programmer',
     year: '2025',
-    cover: coverRoyalRun,
+    cover: coverRumbleRun,
     tagline: '3D endless runner prototype with dynamic slide collider deformation, chunk pooling, and predatory pursuit AI.',
     description:
       'A high-octane 3D endless arcade runner prototype built while mastering 3D PhysX, procedural chunk streaming, and predatory AI behavior. Features responsive melee combat, procedural medieval environments, dynamic predator pursuit AI, and cinematic camera feedback.',
     built: [
       'Physics-Driven 3D Locomotion & Dynamic Slide Deformation: 3D character controller with real-time CapsuleCollider deformation during slides (halving height while mathematically recalculating center offsets), SphereCast grounding with Y-velocity normalization, and animation-synced BoxCast melee sweeps.',
-      'Procedural Chunk Streaming & Dynamic Difficulty Scaling: Endless modular level generation featuring seamless chunk instantiation, recycling, and frustum culling, driven by progressive speed acceleration curves v(t) = clamp(v0 + a*t, vmin, vmax) and deterministic checkpoints.',
+      'Procedural Chunk Streaming & Dynamic Difficulty Scaling: Endless modular world generation featuring seamless chunk instantiation, recycling, and frustum culling, driven by progressive speed acceleration curves v(t) = clamp(v0 + a*t, vmin, vmax) and deterministic checkpoints.',
       'Dynamic Threat Pursuit AI & Reactive Post-Processing: Multi-state predatory pursuit (BearController / VoidWall) with smooth lateral player tracking, surge/retreat aggression timers on player stumbles, and proximity-driven URP screen-space Vignette modulation (InverseLerp proximity).',
       'Cinematic Game-Feel & Consumable Buff Pipeline: Cinemachine dynamic FOV warp synchronized with speed streaks, 6-DOF camera impulse shake on obstacle impacts, and consumable power-up abilities (invincibility, 2x speed acceleration, shield absorption).',
       'Asynchronous DOTween UI & Multiplier Scoring: Animated HUD and Game Over interface utilizing staggered DOTween sequencing, distance-coin multiplier scoring formula Score = floor(Distance) * (Coins + 1), and PlayerPrefs high-score persistence.',
@@ -223,7 +223,7 @@ export const projects: Project[] = [
     built: [
       'Foundational Top-Down 2D Movement & Combat: Engineered 8-directional player controller with responsive sword attack animations, hitbox triggers, and health/knockback resolution.',
       'Basic Enemy AI Patrol & Chase Loops: Built distance-based proximity detection for enemy goblins/slimes with state-swapping between waypoint patrolling and player pursuit.',
-      'Tilemap Level Design & 2D Collider Setup: Implemented 2D Tilemap grid layers with CompositeColliders for smooth wall collisions and navigable dungeon arenas.',
+      'Tilemap World & Arena Design: Implemented 2D Tilemap grid layers with CompositeColliders for smooth wall collisions and navigable dungeon arenas.',
       'Player Health, Coins & Game Loop: Created UI heart health displays, pickup item collection events, game over fail states, and victory condition triggers.',
       'WebGL Optimization & Deployment: Configured Unity WebGL build pipeline with asset compression and lightweight canvas rendering for instant browser playability.',
     ],
@@ -247,13 +247,11 @@ export const projects: Project[] = [
 
 // ============================================================================
 //  SKILL TREE & TECH LOADOUT DATA
-//  Organized by Core Loadout (Equipped) & Currently Leveling Up
+//  Organized by Core Systems Architecture & Active Technical Focus
 // ============================================================================
 
 export type SkillItem = {
   name: string
-  lvl: number
-  maxLvl: number
   desc: string
   highlights: string[]
 }
@@ -261,7 +259,7 @@ export type SkillItem = {
 export type SkillBranch = {
   name: string
   tag: string
-  type: 'CORE' | 'LEVELING'
+  statusBadge: string
   color: 'coral' | 'teal' | 'mustard'
   summary: string
   skills: SkillItem[]
@@ -271,90 +269,102 @@ export const skillBranches: SkillBranch[] = [
   {
     name: 'ENGINE & ARCHITECTURE',
     tag: 'CORE LOADOUT',
-    type: 'CORE',
+    statusBadge: 'HANDS-ON EXPERIENCE',
     color: 'coral',
-    summary: 'Hierarchical state machines, component decoupling, and encrypted game data persistence.',
+    summary: 'Solid understanding of Unity engine architecture, modular state machines, and clean component decoupling.',
     skills: [
       {
         name: 'Hierarchical State Machines (HFSM)',
-        lvl: 5,
-        maxLvl: 5,
         desc: 'Decoupled, modular state-driven combat & locomotion architectures.',
-        highlights: ['13+ State combat combos', 'Boss phase & AI behavior trees', 'AnimationExitSMB behaviors', 'Clean state transitions & i-frames'],
+        highlights: ['Combo chaining & i-frames', 'Locomotion & air states', 'Boss phase AI state trees', 'State exit behaviors (SMB)'],
       },
       {
         name: 'Component & Data Architecture',
-        lvl: 5,
-        maxLvl: 5,
         desc: 'Scalable ScriptableObject data containers, observer events, and interface contracts.',
-        highlights: ['ScriptableObject architecture', 'Observer (Action<T> events)', 'Interface contracts (IDamageable, ISaveable)', 'Dirty-flag lazy evaluation'],
+        highlights: ['ScriptableObject architecture', 'Action<T> event channels', 'Interface contracts (IDamageable)', 'Dirty-flag lazy evaluation'],
       },
       {
-        name: 'Encrypted Game Data Persistence',
-        lvl: 5,
-        maxLvl: 5,
-        desc: 'Interface-driven (ISaveable) save/load architecture with XOR bitwise data encryption.',
-        highlights: ['XOR bitwise JSON obfuscation', 'ISaveable interface contracts', 'PlayerPrefs score serialization', 'Serializable dictionaries'],
+        name: 'Character Controllers & PhysX',
+        desc: '2D/3D character controllers with dynamic collider deformation and grounding checks.',
+        highlights: ['SphereCast / BoxCast grounding', 'ContinuousDynamic collision', 'CapsuleCollider dynamic sizing', 'Physics.OverlapSphereNonAlloc'],
+      },
+      {
+        name: 'Data Persistence & Save Systems',
+        desc: 'Interface-driven (ISaveable) save/load architecture with JSON serialization and encryption.',
+        highlights: ['XOR bitwise data encryption', 'JSON serialization', 'PlayerPrefs score persistence', 'Serializable dictionaries'],
+      },
+      {
+        name: 'Unity Lifecycle & Input Pipeline',
+        desc: 'New Input System event actions and strict Update vs FixedUpdate lifecycle handling.',
+        highlights: ['New Input System action maps', 'Physics vs frame timing', 'Event-driven UI updates', 'Custom Gizmos & debugging'],
       },
     ],
   },
   {
-    name: 'PHYSICS, KINEMATICS & MATH',
-    tag: 'CORE LOADOUT',
-    type: 'CORE',
+    name: 'GAMEPLAY SYSTEMS & FEEL',
+    tag: 'GAMEPLAY MECHANICS',
+    statusBadge: 'APPLIED IN PROJECTS',
     color: 'teal',
-    summary: 'Analytical trajectory projection, non-allocating physics, and procedural kinematics.',
+    summary: 'Kinematic trajectory math, Cinemachine spline navigation, tactile juice & game feel, and modular chunk pooling.',
     skills: [
       {
         name: 'Ballistic Kinematics & Trajectory',
-        lvl: 5,
-        maxLvl: 5,
         desc: 'Real-time analytical parabolic arc calculation and vector reflection ricochets.',
         highlights: ['Parabolic curve projection p(t)', 'Vector reflection ricochets', 'Screen-to-World 3D convergence', 'Quaternion Slerp/Lerp damping'],
       },
       {
-        name: 'Player Controllers & PhysX',
-        lvl: 5,
-        maxLvl: 5,
-        desc: 'High-speed 2D/3D character controllers with dynamic collider deformation.',
-        highlights: ['Dynamic CapsuleCollider deformation', 'ContinuousDynamic collision', 'SphereCast / BoxCast grounding', 'Physics.OverlapSphereNonAlloc'],
+        name: 'Cinemachine & Spline Navigation',
+        desc: 'CinemachinePath distance evaluation with look-ahead tangent sampling and 6-DOF impulses.',
+        highlights: ['Spline tangent look-ahead', 'InverseTransformPoint banking', 'Frustum viewport clamping', 'Dynamic impulse camera shakes'],
       },
       {
-        name: 'Splines & Procedural Banking',
-        lvl: 4,
-        maxLvl: 5,
-        desc: 'CinemachinePath distance evaluation with look-ahead tangent sampling.',
-        highlights: ['Look-ahead tangent sampling (d+Δd)', 'InverseTransformPoint roll banking', 'Frustum viewport clamping', 'Dynamic impulse camera shakes'],
+        name: 'Game Feel, Juice & Polish',
+        desc: 'Micro-animations, hit-stop pauses, FOV warping, and tactile control response.',
+        highlights: ['Coyote time & jump buffers', 'Cinemachine dynamic FOV warp', 'DOTween UI & score multiplier', 'Squash & stretch deformation'],
+      },
+      {
+        name: 'Procedural World & Chunk Pooling',
+        desc: 'Endless modular world generation, memory-friendly object pooling, and trigger volumes.',
+        highlights: ['Modular chunk instantiation', 'Frustum culling & recycling', 'Speed acceleration curves', 'Deterministic checkpoints'],
+      },
+      {
+        name: 'Particle VFX & Audio Dispatching',
+        desc: 'Visual effect lifecycles, collision sparks, and event-triggered audio soundscapes.',
+        highlights: ['Shuriken particle impact VFX', 'OnParticleCollision triggers', 'Web Audio / uGUI sound events', '2D Normal dynamic lights'],
       },
     ],
   },
   {
-    name: 'MULTIPLAYER & ACTIVE LEARNING',
-    tag: 'CURRENTLY LEVELING UP',
-    type: 'LEVELING',
+    name: 'ADVANCED & MULTIPLAYER',
+    tag: 'ADVANCED R&D',
+    statusBadge: 'ACTIVELY LEARNING',
     color: 'mustard',
-    summary: 'Authoritative multiplayer Netcode, shader graph effects, and game feel polish.',
+    summary: 'Authoritative multiplayer Netcode, cross-platform mobile architecture, custom URP shader graphs, and procedural IK.',
     skills: [
       {
         name: 'Unity Netcode (NGO & UTP)',
-        lvl: 3,
-        maxLvl: 5,
         desc: 'Authoritative multiplayer networking with client prediction and Lobby/Relay services.',
         highlights: ['Server & Client RPC event streams', 'ClientNetworkTransform prediction', 'NetworkVariables replication', 'SessionManager & disconnect recovery'],
       },
       {
-        name: 'Game Feel, Juice & DOTween',
-        lvl: 4,
-        maxLvl: 5,
-        desc: 'Micro-animations, hit-stop pauses, FOV warping, and procedural Inverse Kinematics.',
-        highlights: ['Two-Bone Hand IK (WeaponHandIK)', 'Cinemachine FOV dynamic warp', 'DOTween UI & score multiplier', 'Shuriken particle VFX & impact sparks'],
+        name: 'Network State & Matchmaking',
+        desc: 'Session management, connection state recovery, and multiplayer arena game loops.',
+        highlights: ['Unity Relay & Lobby integration', 'Multi-mode game loops', 'Latency compensation awareness', 'Matchmaking queue handling'],
+      },
+      {
+        name: 'Cross-Platform & Mobile Optimization',
+        desc: 'Multi-platform target architecture, touch controls, and performance budgeting.',
+        highlights: ['Touch input adaptations', 'Asset bundle optimization', 'Draw-call & memory budgeting', 'WebGL & mobile considerations'],
       },
       {
         name: 'URP Shaders & Post-Processing',
-        lvl: 4,
-        maxLvl: 5,
         desc: 'Universal Render Pipeline 2D/3D, Volume post-processing, and Shader Graph.',
         highlights: ['Proximity-driven Vignette', 'Shader Graph custom effects', '2D Normal lights & Parallax', 'ACES tone mapping & Bloom'],
+      },
+      {
+        name: 'Procedural Inverse Kinematics (IK)',
+        desc: 'Two-Bone IK weapon stabilization, dynamic aiming convergence, and posture alignment.',
+        highlights: ['Two-Bone Hand IK (WeaponHandIK)', 'Aim target convergence', 'Dynamic weapon positioning', 'Animation rigging integration'],
       },
     ],
   },
@@ -380,23 +390,23 @@ export const campaignLog: CampaignQuest[] = [
     tag: 'SPAWN',
     tagColor: 'teal',
     desc: 'Wrote first C# scripts and built Guardian\'s Oath by following foundational tutorials. Learned core Unity component lifecycles, 2D physics, and basic enemy AI patrol loops. Ignited the obsession for gameplay engineering.',
-    statBoost: '+40 C# Fundamentals, +35 2D Physics',
+    statBoost: 'C# Component Lifecycles & 2D Physics Systems',
   },
   {
     chapter: 'ACT II: 3D MECHANIC LABS',
-    title: 'Kinematics Labs: "Galaxy Strike" & "Royal Run"',
+    title: 'Kinematics Labs: "Galaxy Strike" & "Rumble Run"',
     tag: 'PROTOTYPE',
     tagColor: 'mustard',
-    desc: 'Stepped into 3D gameplay engineering by building tutorial-driven prototypes: mastered Cinemachine spline rail navigation with procedural banking in Galaxy Strike, and infinite procedural chunk streaming with dynamic CapsuleCollider deformation in Royal Run.',
-    statBoost: '+70 3D Vector Math, +65 Cinemachine Splines',
+    desc: 'Stepped into 3D gameplay engineering by building tutorial-driven prototypes: mastered Cinemachine spline rail navigation with procedural banking in Galaxy Strike, and infinite procedural chunk streaming with dynamic CapsuleCollider deformation in Rumble Run.',
+    statBoost: '3D Vector Kinematics & Cinemachine Spline Pipelines',
   },
   {
     chapter: 'ACT III: SYSTEMS MASTERY',
     title: 'Metroidvania Architecture: "Bravery (Quest 2D)"',
     tag: 'REFACTOR',
     tagColor: 'coral',
-    desc: 'Engineered an advanced 2D Action-RPG prototype: deep-dived into 13+ state Hierarchical FSM combat, analytical parabolic ballistic trajectory math, tri-elemental reactions, and custom XOR-encrypted save persistence.',
-    statBoost: '+90 HFSM Combat Design, +85 Encrypted Persistence',
+    desc: 'Engineered an advanced 2D Action-RPG prototype: deep-dived into Hierarchical FSM combat, analytical parabolic ballistic trajectory math, tri-elemental reactions, and custom XOR-encrypted save persistence.',
+    statBoost: 'HFSM Combat Architecture & XOR Save Data Persistence',
   },
   {
     chapter: 'ACT IV: THE MULTIPLAYER FRONTIER',
@@ -404,7 +414,7 @@ export const campaignLog: CampaignQuest[] = [
     tag: 'MAIN QUEST',
     tagColor: 'coral',
     desc: 'Advancing beyond tutorials to develop Shootopia, an original authoritative multiplayer 3D action arena shooter with Unity Netcode (NGO), Relay/Lobby matchmaking, client-predicted kinematic projectiles, two-bone Hand IK, and multi-mode game loops.',
-    statBoost: '+100 Netcode Architecture, +95 Multiplayer State Sync',
+    statBoost: 'Authoritative NGO Netcode & RPC State Synchronization',
   },
   {
     chapter: 'ACT V: THE NEXT EXPEDITION',
@@ -412,13 +422,9 @@ export const campaignLog: CampaignQuest[] = [
     tag: 'NEXT GOAL',
     tagColor: 'teal',
     desc: 'Seeking Gameplay Programmer, Systems Developer, and Associate/Junior Game Dev roles to engineer unforgettable multiplayer and single-player game worlds alongside ambitious teams.',
-    statBoost: 'READY FOR NEW QUESTS ►',
+    statBoost: 'Ready for Gameplay & Systems Engineering Roles ►',
   },
 ]
-
-// ============================================================================
-//  EQUIPPED GEAR & STATS (Character Sheet)
-// ============================================================================
 
 // ============================================================================
 //  CHARACTER TRAITS, METRICS & EQUIPPED LOADOUT (Character Sheet)
@@ -448,93 +454,93 @@ export type CharacterTrait = {
 }
 
 export const characterMetrics: CharacterMetric[] = [
-  { label: 'PLAYABLE BUILDS', value: '5', sub: '2D & 3D Prototypes' },
-  { label: 'ENGINEERING FOCUS', value: '100%', sub: 'Mechanics & Feel' },
-  { label: 'WORK PREFERENCE', value: 'REMOTE', sub: 'Open to Relocation' },
+  { label: 'PROTOTYPES BUILT', value: '5', sub: '2D & 3D WebGL / PC' },
+  { label: 'PRIMARY TOOLING', value: 'Unity & C#', sub: 'URP, PhysX & Netcode' },
+  { label: 'OPPORTUNITY FOCUS', value: 'OPEN', sub: 'Gameplay & Systems Dev' },
 ]
 
 export const characterTraits: CharacterTrait[] = [
   {
     id: 'systems',
-    title: 'Systems-First Architecture',
+    title: 'Systems & Component Architecture',
     archetype: 'ENGINEERING PHILOSOPHY',
     tagColor: 'coral',
-    desc: 'Designs decoupled, modular components, ScriptableObject event channels, and strict interface contracts (IDamageable, ISaveable) rather than tangled monolithic scripts.',
-    impact: 'Clean codebases that scale effortlessly without spaghetti dependencies',
+    desc: 'Builds decoupled, modular game systems with ScriptableObject event channels and strict interface contracts (IDamageable, ISaveable) rather than monolithic spaghetti scripts.',
+    impact: 'Clean codebases that scale smoothly across 2D & 3D game loops',
   },
   {
     id: 'kinematics',
-    title: 'Physical & Kinematic Game Feel',
+    title: 'Responsive Game Feel & Polish',
     archetype: 'GAME FEEL',
     tagColor: 'teal',
-    desc: 'Passionate about tactile controls: fine-tunes velocity curves, coyote time, jump buffering, slide deformation, and screen shake so moving the character feels responsive and satisfying.',
-    impact: 'Zero "floaty" controls — gameplay feels snappy, crunchy, and alive',
+    desc: 'Passionate about tactile controls: fine-tunes velocity curves, coyote time, jump buffering, slide deformation, screen shake, and squash & stretch so moving the character feels snappy and satisfying.',
+    impact: 'Zero sluggish or floaty controls — mechanics feel crunchy and alive',
   },
   {
     id: 'troubleshooter',
-    title: 'Tenacious Bug & Math Hunter',
+    title: 'Physics, Kinematics & Math Debugging',
     archetype: 'PROBLEM SOLVING',
     tagColor: 'mustard',
-    desc: 'Unravels complex physics and rendering edge-cases — solving reticle disparity on 3D curves with analytical trigonometry, and eliminating slide tunneling with continuous dynamic colliders.',
+    desc: 'Enjoys unraveling tricky physics and gameplay bugs — solving reticle disparity on 3D curves with analytical trigonometry, eliminating collider tunneling, and calculating parabolic trajectory curves.',
     impact: 'Resolves stubborn physics jitter, raycast lag, and math desyncs',
   },
   {
     id: 'velocity',
-    title: 'Fast Prototyping & High Stamina',
+    title: 'Continuous Learning & Fast Prototyping',
     archetype: 'LEARNING VELOCITY',
     tagColor: 'teal',
-    desc: 'Rapidly assimilates complex technical concepts (Netcode NGO, Timeline signals, URP volumes) and turns design concepts into working, playable vertical slices.',
-    impact: 'Quick iteration cycles from mechanical idea to playable loop',
+    desc: 'Loves exploring new technical challenges (authoritative Netcode NGO, Cinemachine splines, custom URP shader graphs) and turning mechanical concepts into playable vertical slice prototypes in free time.',
+    impact: 'Rapid iteration cycles from gameplay idea to playable loop',
   },
 ]
 
 export const equippedGear: GearItem[] = [
   {
-    slot: 'MAIN IDE',
-    name: 'JetBrains Rider & VS Code',
-    type: 'Development Environment',
-    buff: '+50 C# Refactoring Speed',
-    desc: 'Equipped with lightning-fast static analysis, memory profiling, and non-alloc GC patterns.',
+    slot: 'LANGUAGE',
+    name: 'C# Scripting',
+    type: 'Primary Language',
+    buff: 'OOP & Systems Design',
+    desc: 'Core language for gameplay architectures, memory-conscious scripting, interfaces, and clean component decoupling.',
   },
   {
     slot: 'ENGINE',
-    name: 'Unity 6 (URP & PhysX)',
+    name: 'Unity (URP & PhysX)',
     type: 'Core Platform',
-    buff: '+45 Systems Velocity',
-    desc: 'Primary engine for both 2D action metroidvanias and 3D multiplayer arena shooters.',
+    buff: '2D & 3D Pipeline',
+    desc: 'Primary engine for building responsive 2D action mechanics and 3D gameplay prototypes.',
   },
   {
     slot: 'SAFETY',
     name: 'Git & GitHub Workflows',
     type: 'Version Control',
-    buff: '+100 Panic Resistance',
-    desc: 'Structured commit history, branch management, and LFS asset handling.',
+    buff: 'Structured History & LFS',
+    desc: 'Clean commit history, branch management, and transparent open-source code repositories.',
   },
   {
-    slot: 'COGNITION',
-    name: 'Rapid Context & Systems Synthesis',
-    type: 'Innate Perk',
-    buff: '+2.0x Assimilation Velocity',
-    desc: 'Rapidly grasps complex codebases, builds mental models connecting math and gameplay, and learns with relentless drive.',
+    slot: 'ARCHITECTURE',
+    name: 'ScriptableObjects & Interfaces',
+    type: 'Architecture Pattern',
+    buff: 'Decoupled Systems',
+    desc: 'Scalable event channels, modular data containers, and interface-driven persistence.',
   },
   {
     slot: 'STANDARD',
-    name: 'The "Juicy" Rule',
-    type: 'Innate Trait',
-    buff: '+100 Tactile Response',
-    desc: 'Refuses to call a mechanic done until player input, audio cues, and visual feedback click.',
+    name: 'Tactile Game Feel',
+    type: 'Design Principle',
+    buff: 'Snappy Input Response',
+    desc: 'Ensures player inputs, visual juice, camera shakes, and audio cues click together seamlessly.',
   },
 ]
 
 export const characterStats = [
   { label: 'ROLE', value: 'Gameplay & Systems Dev' },
-  { label: 'PRIMARY ENGINE', value: 'Unity 6 / C#' },
-  { label: 'WORKING STATUS', value: 'Open for Studio Roles' },
+  { label: 'PRIMARY ENGINE', value: 'Unity / C#' },
+  { label: 'WORKING STATUS', value: 'Open for Roles & Projects' },
   { label: 'LOCATION', value: 'India · Global Remote' },
 ]
 
 export const bioText =
-  "Hi! I'm Sarthak Kanade — a game developer and systems programmer driven by the craft of building responsive, low-latency, and mechanically deep gameplay architectures. I specialize in C# gameplay systems, authoritative multiplayer networking (Unity NGO/UTP), Hierarchical Finite State Machines (HFSM), real-time ballistic kinematics, and juicy game feel polish. From engineered 2D Metroidvanias with encrypted persistence to high-mobility 3D multiplayer arena shooters, I turn complex math and clean architecture into unforgettable player experiences."
+  "Hi! I'm Sarthak Kanade — a game developer who loves building games and exploring gameplay mechanics in Unity. I spend my free time prototyping 2D and 3D projects, working with C# scripting, and polishing game feel to make mechanics responsive and fun. I'm always eager to learn, improve my systems design, and work on exciting game projects alongside creative teams."
 
 // ============================================================================
 //  CONTACT LINKS & NPC DIALOGUE TREE
@@ -542,9 +548,8 @@ export const bioText =
 
 export const contactLinks = [
   { label: 'Email', value: 'mailto:hello@sarthakkanade.dev', desc: 'Direct electronic transmission' },
+  { label: 'LinkedIn', value: 'https://www.linkedin.com/in/sarthak-kanade-330240320/', desc: 'Connect & direct messaging' },
   { label: 'GitHub', value: 'https://github.com/SarthakKanade', desc: 'Inspect open-source code repositories' },
-  { label: 'LinkedIn', value: 'https://linkedin.com/in/sarthak-kanade', desc: 'Professional network & recommendations' },
-  { label: 'itch.io', value: 'https://sarthakkanade.itch.io', desc: 'Playable game prototypes and vertical slices' },
 ]
 
 export const npcDialogOptions = [
@@ -558,11 +563,11 @@ export const npcDialogOptions = [
   },
   {
     id: 'collab',
-    choice: '🎮 "Want to discuss multiplayer netcode, systems architecture, or collaborate?"',
+    choice: '🤝 "Let\'s connect on LinkedIn for networking, collaboration, or gamedev discussion!"',
     response:
-      'Awesome! I love discussing netcode architecture, state machines, and ballistic kinematics. Check out my GitHub repositories or drop me a direct message.',
-    actionText: 'EXPLORE GITHUB REPOS',
-    actionHref: 'https://github.com/SarthakKanade',
+      'I would love to connect! Feel free to send a connection request on LinkedIn to discuss game systems, gameplay prototypes, or collaboration opportunities.',
+    actionText: 'CONNECT ON LINKEDIN',
+    actionHref: 'https://www.linkedin.com/in/sarthak-kanade-330240320/',
   },
   {
     id: 'code',

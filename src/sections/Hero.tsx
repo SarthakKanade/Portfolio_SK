@@ -5,7 +5,7 @@ import Mascot from '../components/Mascot'
 import heroMap from '../assets/art/hero-map.jpg'
 import { sfx } from '../lib/sfx'
 
-const TICKER = 'MULTIPLAYER NETCODE ✦ UNITY 6 NGO ✦ 13+ STATE HFSM ✦ BALLISTIC KINEMATICS ✦ PROCEDURAL SPLINES ✦ ENCRYPTED PERSISTENCE ✦ JUICY GAME FEEL ✦ '
+const TICKER = 'GAMEPLAY PROGRAMMING ✦ UNITY & C# ✦ 2D & 3D PROTOTYPES ✦ MECHANICS & GAME FEEL ✦ BUILDING PROJECTS ✦ PASSIONATE GAME DEV ✦ '
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -51,10 +51,10 @@ export default function Hero() {
             {/* Status Badges */}
             <div className="mb-4 flex flex-wrap items-center gap-2 font-mono2 text-[11px] font-bold tracking-wider">
               <span className="sticker-sm flex items-center gap-1.5 rounded-lg bg-[hsl(var(--teal))] px-2.5 py-1 text-[hsl(var(--ink))]">
-                <Cpu className="size-3.5" /> LVL.22 GAME DEV
+                <Cpu className="size-3.5" /> GAME DEVELOPER
               </span>
               <span className="sticker-sm flex items-center gap-1 rounded-lg bg-[hsl(var(--mustard))] px-2.5 py-1 text-[hsl(var(--ink))]">
-                <Sparkles className="size-3.5" /> OPEN FOR QUESTS / ROLES
+                <Sparkles className="size-3.5" /> OPEN FOR WORK & PROJECTS
               </span>
               <span className="sticker-sm flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[hsl(var(--ink))]">
                 <MapPin className="size-3.5 text-[hsl(var(--coral))]" /> SPAWN POINT
@@ -67,22 +67,22 @@ export default function Hero() {
             </h1>
 
             <p className="mt-4 max-w-lg text-base font-semibold leading-relaxed text-[hsl(var(--ink-soft))] sm:text-lg">
-              Gameplay & Systems Programmer. Engineering authoritative multiplayer Netcode (Unity NGO), 13+ state HFSM combat engines, and real-time ballistic kinematics.
+              Game developer who loves making games and building gameplay prototypes in my free time. Passionate about Unity, C# scripting, and creating responsive, fun-to-play mechanics.
             </p>
 
             {/* Quick HUD Mini-Stats */}
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 font-mono2 text-[11px]">
               <div className="rounded-lg border-2 border-[hsl(var(--ink))] bg-white px-3 py-1.5">
                 <span className="text-[hsl(var(--ink-soft))] text-[10px] block">PRIMARY ENGINE</span>
-                <span className="font-bold text-[hsl(var(--ink))]">Unity 6 / NGO</span>
+                <span className="font-bold text-[hsl(var(--ink))]">Unity / C#</span>
               </div>
               <div className="rounded-lg border-2 border-[hsl(var(--ink))] bg-white px-3 py-1.5">
-                <span className="text-[hsl(var(--ink-soft))] text-[10px] block">SPECIALTY</span>
-                <span className="font-bold text-[hsl(var(--coral))]">Netcode & HFSM</span>
+                <span className="text-[hsl(var(--ink-soft))] text-[10px] block">MAIN FOCUS</span>
+                <span className="font-bold text-[hsl(var(--coral))]">Gameplay & Mechanics</span>
               </div>
               <div className="col-span-2 sm:col-span-1 rounded-lg border-2 border-[hsl(var(--ink))] bg-white px-3 py-1.5">
-                <span className="text-[hsl(var(--ink-soft))] text-[10px] block">LEARNING DRIVE</span>
-                <span className="font-bold text-[hsl(var(--teal))]">2.0x Rapid Context</span>
+                <span className="text-[hsl(var(--ink-soft))] text-[10px] block">PASSION</span>
+                <span className="font-bold text-[hsl(var(--teal))]">Building & Learning</span>
               </div>
             </div>
 

@@ -17,6 +17,56 @@ function Tag({ children, className = '' }: { children: React.ReactNode; classNam
   )
 }
 
+function ConstructionCover({ isModal = false }: { isModal?: boolean }) {
+  return (
+    <div className="relative size-full overflow-hidden bg-[hsl(228_45%_10%)] flex flex-col items-center justify-center text-center p-4 select-none">
+      {/* Blueprint grid background */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-20"
+        style={{
+          backgroundImage: `linear-gradient(hsl(var(--teal)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--teal)) 1px, transparent 1px)`,
+          backgroundSize: '24px 24px',
+        }}
+      />
+
+      {/* Diagonal Hazard / Warning caution banner */}
+      <div className="absolute -right-14 top-6 rotate-45 bg-[hsl(var(--mustard))] px-14 py-1 font-mono2 text-[9px] sm:text-[10px] font-extrabold text-[hsl(var(--ink))] shadow-md tracking-wider">
+        ACTIVE R&D // WIP
+      </div>
+
+      {/* Center animated crafting badge */}
+      <div className="relative z-10 flex flex-col items-center">
+        <motion.div
+          animate={{ rotate: [0, -8, 8, -8, 0], scale: [1, 1.05, 1] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+          className={`sticker-sm grid place-items-center rounded-2xl bg-[hsl(var(--mustard))] text-[hsl(var(--ink))] shadow-lg ${
+            isModal ? 'size-14 sm:size-16' : 'size-12 sm:size-14'
+          }`}
+        >
+          <Hammer className={isModal ? 'size-7 sm:size-8' : 'size-6 sm:size-7'} />
+        </motion.div>
+
+        <div className={`mt-3 font-display font-extrabold tracking-wide text-white ${
+          isModal ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'
+        }`}>
+          CURRENTLY UNDER ACTIVE CONSTRUCTION
+        </div>
+
+        <p className="mt-1 max-w-sm font-mono2 text-[10px] sm:text-xs text-[hsl(var(--teal-glow))] leading-relaxed">
+          Authoritative Netcode (NGO) · 3D Arena Shooter · Prototype Rolling Out Soon
+        </p>
+
+        <div className="mt-2.5 flex items-center gap-2">
+          <span className="inline-block size-2 rounded-full bg-[hsl(var(--coral))] animate-ping" />
+          <span className="rounded-md border border-[hsl(var(--teal)/0.4)] bg-[hsl(228_45%_16%)] px-2.5 py-0.5 font-mono2 text-[9px] font-bold text-[hsl(var(--teal-glow))]">
+            ACTIVE SYSTEMS ENGINEERING
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Card({ p, onOpen, big = false }: { p: Project; onOpen: (p: Project) => void; big?: boolean }) {
   return (
     <motion.button
@@ -29,24 +79,34 @@ function Card({ p, onOpen, big = false }: { p: Project; onOpen: (p: Project) => 
       onMouseEnter={() => sfx.hover()}
       whileHover={{ y: -6, rotate: big ? 0.3 : -0.5 }}
       whileTap={{ scale: 0.98 }}
-      className={`sticker group relative w-full overflow-hidden rounded-2xl bg-white text-left ${
+      className={`sticker group relative flex flex-col w-full overflow-hidden rounded-2xl bg-white p-0 m-0 text-left cursor-pointer ${
         big ? 'md:col-span-2 md:row-span-1' : ''
       }`}
     >
-      <div className={`relative overflow-hidden border-b-[3px] border-[hsl(var(--ink))] ${big ? 'h-56 sm:h-72' : 'h-44'}`}>
-        <img
-          src={p.cover}
-          alt={p.title}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
-        />
-        {/* Status badges overlay */}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <Tag className={`${statusStyle[p.status]} flex items-center gap-1`}>
-            {p.status === 'IN DEVELOPMENT' ? <Hammer className="size-3" /> : <CheckCircle2 className="size-3" />}
-            {p.status}
-          </Tag>
-          <Tag className="bg-white text-[hsl(var(--ink))]">{p.questType}</Tag>
+      <div className={`relative w-full overflow-hidden border-b-[3px] border-[hsl(var(--ink))] bg-[hsl(var(--ink))] ${big ? 'h-56 sm:h-72' : 'h-48'}`}>
+        {p.status === 'IN DEVELOPMENT' ? (
+          <ConstructionCover />
+        ) : (
+          <img
+            src={p.cover}
+            alt={p.title}
+            className="block size-full object-cover object-top sm:object-[center_25%] transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        )}
+        {/* Status badges overlay spanning top-left and top-right */}
+        <div className="pointer-events-none absolute inset-x-2.5 top-2.5 z-10 flex items-center justify-between">
+          <div className="pointer-events-auto flex flex-wrap gap-1.5">
+            <Tag className={`${statusStyle[p.status]} flex items-center gap-1`}>
+              {p.status === 'IN DEVELOPMENT' ? <Hammer className="size-3" /> : <CheckCircle2 className="size-3" />}
+              {p.status}
+            </Tag>
+            <Tag className="bg-white text-[hsl(var(--ink))]">{p.questType}</Tag>
+          </div>
+
+          <span className="sticker-sm pointer-events-auto rounded-md bg-[hsl(var(--ink))] px-2 py-0.5 font-mono2 text-[9px] sm:text-[10px] font-extrabold tracking-wider text-[hsl(var(--paper))] shadow-sm">
+            {p.category} LAB
+          </span>
         </div>
 
         {/* Holo Cartridge Shine */}
@@ -99,20 +159,25 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
       >
         {/* Modal Cover Banner */}
         <div className="relative h-48 shrink-0 overflow-hidden border-b-[3px] border-[hsl(var(--ink))] sm:h-64 md:h-72">
-          <img src={p.cover} alt={p.title} className="size-full object-cover" />
+          {p.status === 'IN DEVELOPMENT' ? (
+            <ConstructionCover isModal />
+          ) : (
+            <img src={p.cover} alt={p.title} className="size-full object-cover object-[center_35%]" />
+          )}
           <button
             onClick={() => {
               sfx.tick()
               onClose()
             }}
-            className="sticker-sm sticker-press absolute right-3.5 top-3.5 grid size-9 place-items-center rounded-lg bg-white"
+            className="sticker-sm sticker-press absolute right-3.5 top-3.5 z-20 grid size-9 place-items-center rounded-lg bg-white"
             aria-label="close"
           >
             <X className="size-5" />
           </button>
-          <div className="absolute bottom-3 left-3 flex flex-wrap gap-2">
+          <div className="absolute bottom-3 left-3 z-10 flex flex-wrap gap-2">
             <Tag className={statusStyle[p.status]}>{p.status}</Tag>
             <Tag className="bg-white">{p.questType}</Tag>
+            <Tag className="bg-[hsl(var(--ink))] text-[hsl(var(--paper))]">{p.genre}</Tag>
           </div>
         </div>
 
