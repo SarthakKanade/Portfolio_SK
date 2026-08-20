@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Volume2, VolumeX, Gamepad2 } from 'lucide-react'
+import { Volume2, VolumeX, Gamepad2, FileText } from 'lucide-react'
+import { RESUME_LINK } from '../data/projects'
 import { sfx } from '../lib/sfx'
 
 const links = [
@@ -72,8 +73,20 @@ export default function Nav() {
           })}
         </div>
 
-        {/* Audio Toggle Button */}
+        {/* Right Actions: Direct Resume Link + Audio Toggle */}
         <div className="flex items-center gap-2">
+          <a
+            href={RESUME_LINK}
+            target="_blank"
+            rel="noreferrer"
+            onMouseEnter={() => sfx.hover()}
+            onClick={() => sfx.coin()}
+            className="sticker-sm sticker-press flex items-center gap-1.5 rounded-lg bg-[hsl(var(--mustard))] px-2.5 py-1.5 font-mono2 text-xs font-bold text-[hsl(var(--ink))] transition-all hover:bg-[hsl(var(--mustard-dark,var(--coral)))] hover:text-white"
+          >
+            <FileText className="size-3.5" />
+            <span>RESUME ↗</span>
+          </a>
+
           <button
             onClick={() => {
               const newState = sfx.toggle()

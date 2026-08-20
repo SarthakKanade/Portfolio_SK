@@ -7,6 +7,7 @@ import SkillTree from '../sections/SkillTree'
 import QuestLog from '../sections/QuestLog'
 import CharacterSheet from '../sections/CharacterSheet'
 import Contact from '../sections/Contact'
+import { contactLinks } from '../data/projects'
 import { sfx } from '../lib/sfx'
 import { Sparkles, Trophy, X } from 'lucide-react'
 
@@ -61,6 +62,21 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t-[3px] border-[hsl(var(--ink))] bg-[hsl(var(--ink))] px-5 py-8 text-center text-[hsl(var(--paper))]">
+        <div className="mx-auto mb-4 flex flex-wrap justify-center gap-4 font-mono2 text-xs font-bold">
+          {contactLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.value}
+              target={link.value.startsWith('http') ? '_blank' : undefined}
+              rel="noreferrer"
+              onMouseEnter={() => sfx.hover()}
+              onClick={() => sfx.tick()}
+              className="text-[hsl(var(--teal-glow))] transition-colors hover:text-[hsl(var(--coral))] hover:underline"
+            >
+              ▸ {link.label.toUpperCase()} {link.badge ? `[${link.badge}]` : ''}
+            </a>
+          ))}
+        </div>
         <p className="font-mono2 text-xs font-bold tracking-widest text-[hsl(var(--mustard))]">
           © 2026 SARTHAK KANADE · NO GAME ENGINES WERE HARMED IN THE RENDERING OF THIS SITE
         </p>

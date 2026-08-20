@@ -1,10 +1,11 @@
 import { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion'
-import { MapPin, Sparkles, Terminal, FileCode, Cpu } from 'lucide-react'
+import { MapPin, Sparkles, Terminal, FileCode, Cpu, FileText } from 'lucide-react'
 import Mascot from '../components/Mascot'
 import PhotoFrame from '../components/PhotoFrame'
 import heroMap from '../assets/art/hero-map.jpg'
 import photoFormal from '../assets/art/photo-formal.jpeg'
+import { RESUME_LINK } from '../data/projects'
 import { sfx } from '../lib/sfx'
 
 const TICKER = 'GAMEPLAY PROGRAMMING ✦ UNITY & C# ✦ 2D & 3D PROTOTYPES ✦ MECHANICS & GAME FEEL ✦ BUILDING PROJECTS ✦ PASSIONATE GAME DEV ✦ '
@@ -109,6 +110,16 @@ export default function Hero() {
                 <Sparkles className="size-4" /> EXPLORE QUEST BOARD
               </a>
               <a
+                href={RESUME_LINK}
+                target="_blank"
+                rel="noreferrer"
+                onMouseEnter={() => sfx.hover()}
+                onClick={() => sfx.coin()}
+                className="sticker-sm sticker-hover sticker-press flex items-center gap-2 rounded-xl bg-[hsl(var(--mustard))] px-4 py-3 font-mono2 text-xs sm:text-sm font-bold tracking-wider text-[hsl(var(--ink))]"
+              >
+                <FileText className="size-4 text-[hsl(var(--ink))]" /> RESUME [DRIVE] ↗
+              </a>
+              <a
                 href="#skills"
                 onMouseEnter={() => sfx.hover()}
                 onClick={() => sfx.tick()}
@@ -120,9 +131,9 @@ export default function Hero() {
                 href="#contact"
                 onMouseEnter={() => sfx.hover()}
                 onClick={() => sfx.tick()}
-                className="sticker-sm sticker-hover sticker-press flex items-center gap-2 rounded-xl bg-[hsl(var(--mustard))] px-4 py-3 font-mono2 text-xs sm:text-sm font-bold tracking-wider"
+                className="sticker-sm sticker-hover sticker-press flex items-center gap-2 rounded-xl bg-[hsl(var(--paper-deep))] px-4 py-3 font-mono2 text-xs sm:text-sm font-bold tracking-wider text-[hsl(var(--ink))]"
               >
-                <Terminal className="size-4" /> TALK TO NPC →
+                <Terminal className="size-4 text-[hsl(var(--coral))]" /> TALK TO NPC →
               </a>
             </div>
           </motion.div>

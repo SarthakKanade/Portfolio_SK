@@ -9,6 +9,7 @@ import {
   Target,
   Terminal,
   CheckCircle2,
+  FileText,
 } from 'lucide-react'
 import {
   characterStats,
@@ -16,6 +17,7 @@ import {
   characterTraits,
   bioText,
   equippedGear,
+  RESUME_LINK,
   type GearItem,
   type CharacterTrait,
 } from '../data/projects'
@@ -124,6 +126,26 @@ export default function CharacterSheet() {
                       <div className="mt-0.5 text-xs font-bold text-[hsl(var(--ink))] truncate">{s.value}</div>
                     </div>
                   ))}
+                </div>
+
+                {/* Direct Resume Access Dossier Button */}
+                <div className="mt-3">
+                  <a
+                    href={RESUME_LINK}
+                    target="_blank"
+                    rel="noreferrer"
+                    onMouseEnter={() => sfx.hover()}
+                    onClick={() => sfx.coin()}
+                    className="sticker-sm sticker-hover sticker-press flex items-center justify-between rounded-xl bg-[hsl(var(--mustard))] px-3.5 py-2.5 font-mono2 text-xs font-bold text-[hsl(var(--ink))] transition-all hover:bg-[hsl(var(--coral))] hover:text-white"
+                  >
+                    <span className="flex items-center gap-2">
+                      <FileText className="size-4" />
+                      <span>OFFICIAL RESUME / CV DOSSIER</span>
+                    </span>
+                    <span className="rounded bg-white/80 px-2 py-0.5 text-[9px] font-bold text-[hsl(var(--ink))]">
+                      DRIVE ↗
+                    </span>
+                  </a>
                 </div>
               </div>
 

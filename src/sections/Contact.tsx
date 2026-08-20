@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Mail, Github, Linkedin, MessageSquare, Send } from 'lucide-react'
+import { Mail, Github, Linkedin, MessageSquare, Send, FileText, ExternalLink } from 'lucide-react'
 import Mascot from '../components/Mascot'
 import { contactLinks, npcDialogOptions } from '../data/projects'
 import { sfx } from '../lib/sfx'
 
 const icons: Record<string, React.ReactNode> = {
-  Email: <Mail className="size-4" />,
-  LinkedIn: <Linkedin className="size-4" />,
-  GitHub: <Github className="size-4" />,
+  Resume: <FileText className="size-4 text-[hsl(var(--coral))]" />,
+  Email: <Mail className="size-4 text-[hsl(var(--mustard))]" />,
+  LinkedIn: <Linkedin className="size-4 text-[hsl(var(--teal))]" />,
+  GitHub: <Github className="size-4 text-white" />,
 }
 
 const INTRO_LINE = 'A wild SARTHAK appeared! He looks hirable and ready to build games. What will you do?'
@@ -42,7 +43,7 @@ export default function Contact() {
         </div>
         <h2 className="mt-2 font-display text-4xl font-extrabold sm:text-6xl">NPC ENCOUNTER</h2>
         <p className="mt-2 text-sm font-medium text-[hsl(var(--ink-soft))]">
-          Initiate dialogue tree or select an action command below.
+          Initiate dialogue tree or select a direct transmission channel below.
         </p>
       </div>
 
@@ -73,11 +74,12 @@ export default function Contact() {
 
           {/* Interactive Dialogue Choices */}
           <div className="mt-6 border-t border-[hsl(var(--teal)/0.25)] pt-4">
-            <div className="font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--mustard))]">
-              ▸ SELECT DIALOGUE PROMPT:
+            <div className="flex items-center justify-between font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--mustard))]">
+              <span>▸ SELECT DIALOGUE PROMPT ({npcDialogOptions.length} OPTIONS):</span>
+              <span className="text-[10px] text-[hsl(var(--teal-glow)/0.7)]">CLICK TO CHOOSE</span>
             </div>
 
-            <div className="mt-3 grid gap-2">
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {npcDialogOptions.map((opt) => (
                 <button
                   key={opt.id}
@@ -87,7 +89,7 @@ export default function Contact() {
                   }}
                   className={`rounded-xl border p-3 text-left font-mono2 text-xs transition-all ${
                     selectedDialog === opt.id
-                      ? 'border-[hsl(var(--teal))] bg-[hsl(228_45%_18%)] text-white shadow-md'
+                      ? 'border-[hsl(var(--teal))] bg-[hsl(228_45%_20%)] text-white shadow-md ring-1 ring-[hsl(var(--teal))]'
                       : 'border-[hsl(var(--teal)/0.3)] bg-[hsl(228_45%_10%)] text-[hsl(var(--teal-glow))] hover:border-[hsl(var(--teal))] hover:bg-[hsl(228_45%_14%)]'
                   }`}
                 >
@@ -100,37 +102,55 @@ export default function Contact() {
             <AnimatePresence>
               {activeOption && (
                 <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="mt-4 rounded-xl border-2 border-[hsl(var(--coral))] bg-[hsl(228_45%_14%)] p-4 text-left font-mono2"
+                  initial={{ opacity: 0, height: 0, y: -10 }}
+                  animate={{ opacity: 1, height: 'auto', y: 0 }}
+                  exit={{ opacity: 0, height: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
+                  className="mt-5 rounded-xl border-2 border-[hsl(var(--coral))] bg-[hsl(228_45%_14%)] p-5 text-left font-mono2 shadow-lg"
                 >
                   <div className="flex items-center gap-2 text-xs font-bold text-[hsl(var(--coral))]">
                     <MessageSquare className="size-3.5" /> SARTHAK REPLIES:
                   </div>
-                  <p className="mt-1 text-sm text-[hsl(var(--paper))] leading-relaxed">
+                  <p className="mt-2 text-sm text-[hsl(var(--paper))] leading-relaxed sm:text-base">
                     {activeOption.response}
                   </p>
-                  <a
-                    href={activeOption.actionHref}
-                    target={activeOption.actionHref.startsWith('http') ? '_blank' : undefined}
-                    rel="noreferrer"
-                    onClick={() => sfx.coin()}
-                    className="sticker-sm sticker-hover sticker-press mt-3 inline-flex items-center gap-2 rounded-lg bg-[hsl(var(--coral))] px-4 py-2 text-xs font-bold text-white"
-                  >
-                    <Send className="size-3.5" /> {activeOption.actionText}
-                  </a>
+
+                  {/* Dialogue Action Buttons */}
+                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[hsl(var(--coral)/0.3)] pt-3">
+                    <a
+                      href={activeOption.actionHref}
+                      target={activeOption.actionHref.startsWith('http') ? '_blank' : undefined}
+                      rel="noreferrer"
+                      onClick={() => sfx.coin()}
+                      className="sticker-sm sticker-hover sticker-press inline-flex items-center gap-2 rounded-lg bg-[hsl(var(--coral))] px-4 py-2 text-xs font-bold text-white shadow-md"
+                    >
+                      <Send className="size-3.5" /> {activeOption.actionText}
+                    </a>
+
+                    {activeOption.secondaryActionText && activeOption.secondaryActionHref && (
+                      <a
+                        href={activeOption.secondaryActionHref}
+                        target={activeOption.secondaryActionHref.startsWith('http') ? '_blank' : undefined}
+                        rel="noreferrer"
+                        onClick={() => sfx.tick()}
+                        className="sticker-sm sticker-hover sticker-press inline-flex items-center gap-2 rounded-lg border border-[hsl(var(--teal)/0.5)] bg-[hsl(228_45%_20%)] px-3.5 py-2 text-xs font-bold text-[hsl(var(--teal-glow))] hover:border-[hsl(var(--teal))] hover:bg-[hsl(228_45%_25%)]"
+                      >
+                        <ExternalLink className="size-3.5 text-[hsl(var(--mustard))]" />
+                        {activeOption.secondaryActionText}
+                      </a>
+                    )}
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Action Command Links */}
+          {/* Action Command Links / Direct Channels */}
           <div className="mt-8 border-t border-[hsl(var(--teal)/0.25)] pt-6">
             <div className="mb-3 font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--paper))]">
-              ▸ DIRECT CHANNELS / TRANSMITTERS:
+              ▸ DIRECT CHANNELS & RESUME TRANSMITTERS:
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {contactLinks.map((link, i) => (
                 <motion.a
                   key={link.label}
@@ -142,18 +162,31 @@ export default function Contact() {
                   initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.6 + i * 0.08 }}
-                  className="group flex items-center gap-3 rounded-xl border-2 border-[hsl(var(--teal)/0.5)] bg-[hsl(228_45%_12%)] px-4 py-3 font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--teal-glow))] transition-all hover:border-[hsl(var(--teal))] hover:bg-[hsl(228_45%_16%)]"
+                  transition={{ delay: 0.4 + i * 0.08 }}
+                  className="group flex flex-col justify-between rounded-xl border-2 border-[hsl(var(--teal)/0.5)] bg-[hsl(228_45%_12%)] p-3.5 font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--teal-glow))] transition-all hover:border-[hsl(var(--coral))] hover:bg-[hsl(228_45%_18%)] hover:shadow-lg"
                 >
-                  <span className="text-[hsl(var(--mustard))]">▸</span>
-                  {icons[link.label]}
-                  <div>
-                    <span className="block text-sm">{link.label.toUpperCase()}</span>
-                    <span className="text-[10px] font-normal text-[hsl(var(--teal-glow)/0.65)]">{link.desc}</span>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="grid size-7 place-items-center rounded-lg bg-[hsl(228_45%_20%)]">
+                        {icons[link.label]}
+                      </span>
+                      <span className="text-sm text-white">{link.label.toUpperCase()}</span>
+                    </div>
+                    {link.badge && (
+                      <span className="rounded bg-[hsl(228_45%_22%)] px-1.5 py-0.5 text-[9px] font-bold text-[hsl(var(--mustard))] border border-[hsl(var(--mustard)/0.3)]">
+                        {link.badge}
+                      </span>
+                    )}
                   </div>
-                  <span className="ml-auto opacity-0 transition-opacity group-hover:opacity-100 text-[hsl(var(--coral))] font-bold">
-                    ◂
+                  <span className="mt-2 text-[10px] font-normal leading-tight text-[hsl(var(--teal-glow)/0.75)]">
+                    {link.desc}
                   </span>
+                  <div className="mt-3 flex items-center justify-between border-t border-[hsl(var(--teal)/0.2)] pt-2 text-[10px] text-[hsl(var(--mustard))]">
+                    <span>CONNECT ↗</span>
+                    <span className="opacity-0 transition-opacity group-hover:opacity-100 text-[hsl(var(--coral))] font-bold">
+                      ◂ ACTIVE
+                    </span>
+                  </div>
                 </motion.a>
               ))}
             </div>
@@ -163,3 +196,4 @@ export default function Contact() {
     </section>
   )
 }
+

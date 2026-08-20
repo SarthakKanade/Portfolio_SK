@@ -546,35 +546,113 @@ export const bioText =
 //  CONTACT LINKS & NPC DIALOGUE TREE
 // ============================================================================
 
-export const contactLinks = [
-  { label: 'Email', value: 'mailto:hello@sarthakkanade.dev', desc: 'Direct electronic transmission' },
-  { label: 'LinkedIn', value: 'https://www.linkedin.com/in/sarthak-kanade-330240320/', desc: 'Connect & direct messaging' },
-  { label: 'GitHub', value: 'https://github.com/SarthakKanade', desc: 'Inspect open-source code repositories' },
+export const RESUME_LINK =
+  'https://drive.google.com/drive/folders/1z9Wgut42W4bWDWRU_XfjBHxJUPQ3hF4P?usp=sharing'
+
+export type ContactLink = {
+  label: string
+  value: string
+  desc: string
+  badge?: string
+}
+
+export const contactLinks: ContactLink[] = [
+  {
+    label: 'Resume',
+    value: RESUME_LINK,
+    desc: 'Google Drive · ATS Resume & Dossier',
+    badge: 'DRIVE',
+  },
+  {
+    label: 'Email',
+    value: 'mailto:sarthakkanade527@gmail.com',
+    desc: 'Direct transmission & job inquiries',
+    badge: 'DIRECT',
+  },
+  {
+    label: 'LinkedIn',
+    value: 'https://www.linkedin.com/in/sarthak-kanade-330240320/',
+    desc: 'Connect & professional network',
+    badge: 'CONNECT',
+  },
+  {
+    label: 'GitHub',
+    value: 'https://github.com/SarthakKanade',
+    desc: 'Inspect open-source code repositories',
+    badge: 'CODE',
+  },
 ]
 
-export const npcDialogOptions = [
+export type NpcDialogOption = {
+  id: string
+  choice: string
+  response: string
+  actionText: string
+  actionHref: string
+  secondaryActionText?: string
+  secondaryActionHref?: string
+}
+
+export const npcDialogOptions: NpcDialogOption[] = [
   {
     id: 'recruit',
     choice: '⚔️ "We have an open Game Dev / Gameplay Programmer quest for you!"',
     response:
-      'Quest Accepted! I am actively looking for Gameplay Programmer, Systems Developer, and Associate/Junior Game Dev roles. Let us connect via email or LinkedIn!',
+      'Quest Accepted! I am actively looking for Gameplay Programmer, Systems Developer, and Associate/Junior Game Dev roles. You can view my complete resume on Google Drive or send me an email directly!',
     actionText: 'TRANSMIT EMAIL NOW',
-    actionHref: 'mailto:hello@sarthakkanade.dev',
+    actionHref: 'mailto:sarthakkanade527@gmail.com?subject=Game%20Dev%20Opportunity',
+    secondaryActionText: 'VIEW RESUME [DRIVE] ↗',
+    secondaryActionHref: RESUME_LINK,
+  },
+  {
+    id: 'resume',
+    choice: '📄 "Can I inspect your official Resume / CV & Credentials?"',
+    response:
+      'Access granted! My full resume dossier is hosted on Google Drive, complete with ATS-friendly formatting, systems engineering breakdowns, and technical prototype summaries.',
+    actionText: 'ACCESS RESUME ON DRIVE ↗',
+    actionHref: RESUME_LINK,
+    secondaryActionText: 'EMAIL SARTHAK',
+    secondaryActionHref: 'mailto:sarthakkanade527@gmail.com',
+  },
+  {
+    id: 'shootopia',
+    choice: '🎮 "Tell me about Shootopia and your multiplayer netcode architecture."',
+    response:
+      'Shootopia is my original fast-paced 3D multiplayer arena shooter powered by Unity 6 Netcode for GameObjects (NGO) + UTP. I architected client-predicted kinematic projectiles, server-authoritative damage validation, and Two-Bone Hand IK weapon sockets.',
+    actionText: 'INSPECT SHOOTOPIA REPO ↗',
+    actionHref: 'https://github.com/SarthakKanade/Shootopia',
+    secondaryActionText: 'VIEW RESUME [DRIVE] ↗',
+    secondaryActionHref: RESUME_LINK,
   },
   {
     id: 'collab',
     choice: '🤝 "Let\'s connect on LinkedIn for networking, collaboration, or gamedev discussion!"',
     response:
       'I would love to connect! Feel free to send a connection request on LinkedIn to discuss game systems, gameplay prototypes, or collaboration opportunities.',
-    actionText: 'CONNECT ON LINKEDIN',
+    actionText: 'CONNECT ON LINKEDIN ↗',
     actionHref: 'https://www.linkedin.com/in/sarthak-kanade-330240320/',
+    secondaryActionText: 'SEND EMAIL MESSAGE',
+    secondaryActionHref: 'mailto:sarthakkanade527@gmail.com',
   },
   {
     id: 'code',
     choice: '📜 "I want to inspect your source code & architectural patterns."',
     response:
-      'Transparency is key! You can explore all 5 of my GitHub repositories to inspect C# Netcode scripts, HFSM controllers, ballistic trajectory predictors, and encrypted save systems.',
-    actionText: 'OPEN GITHUB PROFILE',
+      'Transparency is key! You can explore all 5 of my GitHub repositories to inspect C# Netcode scripts, HFSM controllers, ballistic trajectory predictors, and XOR-encrypted save systems.',
+    actionText: 'OPEN GITHUB PROFILE ↗',
     actionHref: 'https://github.com/SarthakKanade',
+    secondaryActionText: 'VIEW RESUME [DRIVE] ↗',
+    secondaryActionHref: RESUME_LINK,
+  },
+  {
+    id: 'coffee',
+    choice: '☕ "Can we schedule a quick coffee chat / call to talk games & engineering?"',
+    response:
+      'I am always enthusiastic about chatting about game feel, gameplay mechanics, and technical architectures. Drop me a line anytime to set up a virtual coffee chat or call!',
+    actionText: 'START EMAIL CONVERSATION',
+    actionHref: 'mailto:sarthakkanade527@gmail.com?subject=Coffee%20Chat%20/%20Game%20Dev%20Discussion',
+    secondaryActionText: 'CONNECT ON LINKEDIN ↗',
+    secondaryActionHref: 'https://www.linkedin.com/in/sarthak-kanade-330240320/',
   },
 ]
+
