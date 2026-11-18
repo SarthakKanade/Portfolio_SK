@@ -4,6 +4,7 @@
 // ============================================================================
 
 import coverShootopia from '../assets/art/project-shootopia.jpg'
+import coverCtrlHeart from '../assets/art/ctrl-heart.jpg'
 import coverBravery from '../assets/art/bravery.png'
 import coverGalaxyStrike from '../assets/art/GalaxyStrike.png'
 import coverRumbleRun from '../assets/art/RumbleRun.png'
@@ -12,8 +13,8 @@ import coverGuardiansOath from '../assets/art/GardiansOath.png'
 export type Project = {
   id: string
   title: string
-  status: 'IN DEVELOPMENT' | 'COMPLETED'
-  questType: 'MAIN QUEST' | 'SYSTEM PROTOTYPE' | 'MECHANIC LAB' | 'FIRST PROTOTYPE'
+  status: 'IN DEVELOPMENT' | 'COMPLETED' | 'LAUNCHED (v1.0)' | 'PLAYABLE SLICE'
+  questType: 'MAIN QUEST' | 'SYSTEM PROTOTYPE' | 'MECHANIC LAB' | 'FIRST PROTOTYPE' | 'GAME JAM'
   category: 'ALL' | 'MAIN' | '2D' | '3D'
   genre: string
   engine: string
@@ -31,48 +32,92 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  // ---------- 01: THE ACTIVE IN-DEVELOPMENT ORIGINAL PROJECT - SHOOTOPIA ----------
+  // ---------- 01: LAUNCHED ORIGINAL 3D MULTIPLAYER FLAGSHIP - SHOOTOPIA ----------
   {
     id: 'shootopia',
     title: 'SHOOTOPIA',
-    status: 'IN DEVELOPMENT',
+    status: 'LAUNCHED (v1.0)',
     questType: 'MAIN QUEST',
-    category: 'MAIN',
+    category: '3D',
     genre: 'Multiplayer 3D Action Arena Shooter',
-    engine: 'Unity 6 (NGO / UTP)',
+    engine: 'Unity 6 (URP / NGO / UGS)',
     role: 'Lead Gameplay & Network Programmer',
-    year: '2026 — ACTIVE',
+    year: '2026 — v1.0 LAUNCH',
     cover: coverShootopia,
-    tagline: 'Original high-mobility 3D arena combat, authoritative Netcode synchronization, and ballistic elemental weapons.',
+    tagline: 'Fast-paced chaotic 3D multiplayer arena shooter launched with v1.0 on itch.io & GitHub — NGO netcode, UGS matchmaking, LAN discovery, and elemental ballistics.',
     description:
-      'Currently developing Shootopia, an original fast-paced multiplayer 3D arcade arena shooter featuring high-mobility momentum combat, diverse ballistic and elemental weapon arsenals, dynamic networked loot drops, and low-latency multiplayer architecture. Engineered from scratch with a decoupled Hierarchical Finite State Machine (HFSM), Unity Netcode for GameObjects (NGO), component-based entity architecture, and ScriptableObject-driven weapon & ability configurations.',
+      'Shootopia is a free, fast-paced 3D multiplayer third-person arena shooter built for pure fun and chaotic game nights with friends. Launched with Version 1 (v1.0) cross-platform builds across WebGL, Windows, macOS, and Android. Engineered from scratch with Unity 6 (6000.3.9f1) and Universal Render Pipeline (URP), utilizing Netcode for GameObjects (NGO 2.13.0) and Unity Transport (UTP) with Unity Gaming Services (UGS) Relay & Lobby for frictionless zero-port-forward matchmaking, alongside UDP local LAN discovery. Features 10-player rooms across Free-For-All (FFA) and Team Deathmatch (TDM), two handcrafted maps (Inferno Arena & The Gas Station), and an inventive elemental arsenal including Freeze Guns, Flame Guns, Void Blasters, and TrickShot Guns.',
     built: [
-      'Authoritative Multiplayer Networking & State Sync: Architected low-latency Netcode foundation using Unity NGO + UTP with Relay & Lobby integration, ClientNetworkTransform prediction, firing RPCs, and server-replicated health/damage (IDamageable, PlayerHealth, PlayerShield).',
-      'Hierarchical Finite State Machine (HFSM) Locomotion: State-driven player controller (CharacterMotor, StateFactory) managing 8+ motion states (Locomotion, Airborne, Jump sequences, Dash, Roll with i-frames) and camera-relative velocity mapping for 360° strafing.',
-      'Ballistic Kinematics & Elemental Projectile Engine: Analytical parabolic arc projection (ThrowableTrajectoryPredictor), ricochet bounce calculations, and tactical status effects (Cryo freeze fields, Flame DoT, Plasma, Smoke LoS, Void Gravitational Singularity, Trip Mines).',
-      'Networked Loot Crates & Weapon Socketing: Event-driven loot unboxing with 3D rotating preview holograms, Two-Bone Hand Inverse Kinematics (WeaponHandIK) procedural grip, dynamic recoil/spread models, and ScriptableObject ammo architectures (WeaponSO).',
-      'Modular Multi-Mode Game Loop & Replicated HUD: Interface-driven mode framework (GameModeBase, FFAMode, TDMMode, IScoreProvider) with dynamic round timers, replicated scoreboards, kill-feed broadcasts, and interactive 3D avatar customizer stages.',
+      'Authoritative Multiplayer Architecture & UGS Matchmaking: Integrated Unity Netcode for GameObjects (NGO 2.13.0) with Unity Transport (UTP), UGS Relay, and Lobby services to enable instant room code joining without port forwarding, alongside a custom UDP LAN discovery manager (LanDiscoveryManager) for offline local multiplayer.',
+      'Client-Side Prediction & Lag-Compensated Ballistics: Implemented ClientNetworkTransform for responsive local movement and camera-relative strafing, paired with server-validated hit registration, lag compensation buffers, and non-allocating physics queries (Physics.OverlapSphereNonAlloc) for fair, jitter-free projectile exchanges.',
+      'Modular Arsenal & Elemental Mechanics: Engineered modular weapon architectures (WeaponSO) featuring distinct ballistic profiles: Freeze Gun (cryogenic solid-ice freezing), Flame Gun (continuous burn DoT), Void Blaster (gravitational singularity pull & implosion), TrickShot Gun (specular plasma bounces), Sniper Rifle, and deployable shields.',
+      'Dual Map Ecosystem & Environmental Hazards: Designed and optimized two distinct combat battlegrounds: Inferno Arena (Sector Alpha: vertical jump pads suspended over instant-knockout molten lava) and The Gas Station (tactical cover, elevated rooftop vantage points, and combustible fuel pumps).',
+      'Multi-Mode Game Loops & Scalable UI Toolkit: Built 10-player room lifecycle managers supporting Free-For-All (FFA) and Team Deathmatch (TDM), paired with hardware-accelerated Unity UI Toolkit (UXML/USS) responsive HUDs, kill-feed broadcasts, and GlobalObjectPool memory management ensuring locked 60+ FPS across WebGL and mobile.',
     ],
     challenge:
-      'Eliminating projectile desync, rubberbanding during high-speed dodge/roll states, and frame drops caused by high-frequency physics raycasting. Solved by architecting a hybrid client-predicted kinematic projectile controller with server-authoritative hit verification over RPCs, non-allocating overlap buffers (Physics.OverlapSphereNonAlloc), dynamic VFX pooling, and dirty-flag event dispatching to achieve a locked 60+ FPS under intense multiplayer loads.',
+      'Delivering smooth, authoritative 10-player multiplayer across both low-friction browser WebGL and native mobile/desktop platforms without desync or garbage collection stutters. Solved by implementing global object pooling (GlobalPoolManager) for projectiles and VFX, server-validated RPC hit confirmation with client-side extrapolation, and adaptive device profiling (DeviceProfileManager) to dynamically adjust graphic fidelity and touch layouts.',
     tech: [
-      'Unity 6 (6000.x)',
+      'Unity 6 (6000.3.9f1)',
       'C#',
       'Netcode for GameObjects (NGO)',
       'Unity Transport (UTP)',
-      'Unity Relay & Lobby',
-      'Universal RP 3D',
+      'UGS Relay & Lobby',
+      'LAN Discovery (UDP)',
+      'Universal RP 17.3',
+      'Unity UI Toolkit (UXML/USS)',
       'New Input System',
       'Cinemachine 3',
-      'Animation Rigging (Two-Bone Hand IK)',
-      'Hierarchical FSM',
-      'ScriptableObjects',
-      'Physics.OverlapSphereNonAlloc',
+      'VFX Graph & Shader Graph',
+      'Global Object Pooling',
+      'WebGL / Mobile / PC',
+    ],
+    outcome:
+      'Version 1 (v1.0) launched and live on itch.io and GitHub Releases, supporting 10-player WebGL browser play and standalone desktop/Android downloads with dedicated FFA & TDM modes.',
+    link: 'https://mastersk.itch.io/shootopia',
+    github: 'https://github.com/SarthakKanade/Shootopia',
+  },
+
+  // ---------- 02: GAME JAM PROTOTYPE - CTRL + HEART ----------
+  {
+    id: 'ctrl-heart',
+    title: 'CTRL + HEART',
+    status: 'COMPLETED',
+    questType: 'GAME JAM',
+    category: '2D',
+    genre: 'Autonomic Dating Sim × Real-Time RTS Command Center',
+    engine: 'Unity 6 (URP 2D)',
+    role: 'Solo Developer (Game Jam)',
+    year: '2026',
+    cover: coverCtrlHeart,
+    tagline: 'Balance your internal organs. Steady your pulse. Win Maya\'s heart — an experimental autonomic dating sim where dialogue emerges from real-time organ management.',
+    description:
+      'CTRL+HEART is an experimental Autonomic Dating Sim × Real-Time Emotional Command Center developed solo for a game jam using Unity 6 URP. In CTRL+HEART, you never choose dialogue options from a menu; spoken words are the automatic, emergent readout of whatever emotional balance your real-time organ management produces. While navigating a high-stakes first date at an outdoor café with Maya, players manage five anatomical organ nodes (Brain, Lungs, Heart, Voice, Body) and route four emotional affects (Calm, Anxiety, Confidence, Attraction) under disciplined 20-second RTS time pressure to prevent Autonomic Meltdown and guide conversational chemistry across 10 complete date slots.',
+    built: [
+      '30-Second Disciplined Turn Loop: Orchestrated a tri-phase state loop: Phase 1 (20s real-time RTS organ intervention under dynamic social stress), Phase 2 (5s organ dominance evaluation and emergent spoken line trigger), and Phase 3 (5s Maya micro-expression reaction & connection delta).',
+      '5-Node Anatomical Architecture & Resource Depletion: Engineered 5 interconnected organ nodes with cascading failure thresholds: Brain (generates Focus, unlocks complex answers), Lungs (generates Oxygen for affect deployment), Heart (modulates Composure against Meltdown defeat), Voice (regulates vocal delivery), and Body (physical posture & freeze overrides).',
+      'Mathematical Emotional Mixture Engine: Built a mathematical blending algorithm detecting compound psychological states when two affects are within 15 percentage points of each other with >25% influence (e.g. Calm+Confidence → Controlled Charm, Anxiety+Confidence → Nervous Bravado, Calm+Attraction → Vulnerable Sincerity), enabling 10 distinct spoken states per scenario.',
+      'Massive 920+ Line Authored Narrative Matrix: Structured content in pure C# data tables (FullDateContent.cs) without runtime JSON dependencies, featuring 10 conversation slots, 40 adaptive scenarios across 4 connection tiers, 440 player spoken lines, and 440 bespoke Maya reactions synced with 38 character animation sheets.',
+      'Dynamic Ending Resolution & Audio Feedback: Multi-branching conclusion evaluator assessing final Connection tiers and Composure survival across 5 distinct narrative endings (Second Date Confirmed, The Maybe Zone, Awkward Ending, Date Collapse, and Internal Meltdown), paired with procedural heartbeat SFX and reactive café BGM.',
+    ],
+    challenge:
+      'Designing an intuitive real-time drag-and-drop emotional routing pipeline that feels responsive under strict 20-second timers while preventing mathematical mixture evaluation jitter and maintaining seamless synchronization with 38 sprite animation states. Solved with a decoupled pure C# state evaluation engine, procedural UI drag controllers, and deterministic priority resolution.',
+    tech: [
+      'Unity 6 (6000.3.9f1)',
+      'C# (.NET Standard)',
+      'Universal RP 2D',
+      'Pixel Art & Sprite Rigging',
+      'Mathematical Mixture Engine',
+      'Event-Driven State Architecture',
+      'New Input System',
+      'Procedural UI Toolkit',
+      'AudioFeedbackManager',
+      'WebGL / itch.io Pipeline',
       'Git LFS',
     ],
     outcome:
-      'Feature-complete playable multiplayer alpha / vertical slice with functional FFA & TDM matchmaking, synchronized loot crates, tactical weapon arsenal, and seamless lobby-to-match loops.',
-    github: 'https://github.com/SarthakKanade/Shootopia',
+      'Designed, built, and shipped solo to itch.io for a game jam, featuring 10 conversational slots, 40 dynamic scenarios, 440 spoken lines, 440 bespoke Maya reactions, and 5 distinct narrative endings.',
+    link: 'https://mastersk.itch.io/ctrl-heart',
+    github: 'https://github.com/SarthakKanade/CTRL-Heart',
   },
 
   // ---------- 02: COMPLETED 2D SYSTEM PROTOTYPE - BRAVERY (METROIDVANIA 2D) ----------
@@ -409,12 +454,12 @@ export const campaignLog: CampaignQuest[] = [
     statBoost: 'HFSM Combat Architecture & XOR Save Data Persistence',
   },
   {
-    chapter: 'ACT IV: THE MULTIPLAYER FRONTIER',
-    title: 'Original Flagship: "Shootopia" (Active Project)',
+    chapter: 'ACT IV: FLAGSHIP LAUNCH & JAM EXPERIMENT',
+    title: 'Flagship Launch: "Shootopia v1.0" & Game Jam: "CTRL + HEART"',
     tag: 'MAIN QUEST',
     tagColor: 'coral',
-    desc: 'Advancing beyond tutorials to develop Shootopia, an original authoritative multiplayer 3D action arena shooter with Unity Netcode (NGO), Relay/Lobby matchmaking, client-predicted kinematic projectiles, two-bone Hand IK, and multi-mode game loops.',
-    statBoost: 'Authoritative NGO Netcode & RPC State Synchronization',
+    desc: 'Shipped two original titles beyond course tutorials: launched Version 1 of Shootopia (our main quest 3D multiplayer arena shooter with Unity 6 NGO, UGS Relay/Lobby, and LAN discovery), alongside CTRL+HEART (an inventive game jam prototype exploring autonomic dating sim mechanics and emergent emotional mixture evaluation).',
+    statBoost: 'Authoritative NGO Multiplayer & Game Jam Prototyping',
   },
   {
     chapter: 'ACT V: THE NEXT EXPEDITION',
@@ -454,7 +499,7 @@ export type CharacterTrait = {
 }
 
 export const characterMetrics: CharacterMetric[] = [
-  { label: 'PROTOTYPES BUILT', value: '5', sub: '2D & 3D WebGL / PC' },
+  { label: 'PROTOTYPES & GAMES', value: '6', sub: '2D & 3D WebGL / PC' },
   { label: 'PRIMARY TOOLING', value: 'Unity & C#', sub: 'URP, PhysX & Netcode' },
   { label: 'OPPORTUNITY FOCUS', value: 'OPEN', sub: 'Gameplay & Systems Dev' },
 ]
@@ -616,13 +661,23 @@ export const npcDialogOptions: NpcDialogOption[] = [
   },
   {
     id: 'shootopia',
-    choice: '🎮 "Tell me about Shootopia and your multiplayer netcode architecture."',
+    choice: '🚀 "Tell me about Shootopia v1.0 and your multiplayer netcode architecture."',
     response:
-      'Shootopia is my original fast-paced 3D multiplayer arena shooter powered by Unity 6 Netcode for GameObjects (NGO) + UTP. I architected client-predicted kinematic projectiles, server-authoritative damage validation, and Two-Bone Hand IK weapon sockets.',
-    actionText: 'INSPECT SHOOTOPIA REPO ↗',
-    actionHref: 'https://github.com/SarthakKanade/Shootopia',
-    secondaryActionText: 'VIEW RESUME [DRIVE] ↗',
-    secondaryActionHref: RESUME_LINK,
+      'Shootopia is my original 3D multiplayer arena shooter launched with Version 1 on itch.io and GitHub! Powered by Unity 6 NGO + UTP, UGS Relay & Lobby matchmaking, local UDP LAN discovery, client-predicted kinematic projectiles, and 10-player FFA/TDM matches.',
+    actionText: 'PLAY SHOOTOPIA ON ITCH.IO ↗',
+    actionHref: 'https://mastersk.itch.io/shootopia',
+    secondaryActionText: 'INSPECT GITHUB REPO ↗',
+    secondaryActionHref: 'https://github.com/SarthakKanade/Shootopia',
+  },
+  {
+    id: 'ctrl-heart',
+    choice: '❤️ "Tell me about CTRL + HEART and your game jam prototype."',
+    response:
+      'CTRL+HEART was designed and coded solo for a game jam using Unity 6 URP! I wanted to test an unconventional mechanic: instead of menu dialogue, words emerge dynamically from routing 4 emotional affects across 5 anatomical organ nodes under strict 20-second timers.',
+    actionText: 'PLAY CTRL+HEART ON ITCH.IO ↗',
+    actionHref: 'https://mastersk.itch.io/ctrl-heart',
+    secondaryActionText: 'INSPECT GITHUB REPO ↗',
+    secondaryActionHref: 'https://github.com/SarthakKanade/CTRL-Heart',
   },
   {
     id: 'collab',
@@ -638,7 +693,7 @@ export const npcDialogOptions: NpcDialogOption[] = [
     id: 'code',
     choice: '📜 "I want to inspect your source code & architectural patterns."',
     response:
-      'Transparency is key! You can explore all 5 of my GitHub repositories to inspect C# Netcode scripts, HFSM controllers, ballistic trajectory predictors, and XOR-encrypted save systems.',
+      'Transparency is key! You can explore all 6 of my GitHub repositories to inspect C# Netcode scripts, emergent autonomic systems, HFSM controllers, ballistic trajectory predictors, and XOR-encrypted save systems.',
     actionText: 'OPEN GITHUB PROFILE ↗',
     actionHref: 'https://github.com/SarthakKanade',
     secondaryActionText: 'VIEW RESUME [DRIVE] ↗',

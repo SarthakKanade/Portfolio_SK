@@ -18,7 +18,7 @@ export default function QuestLog() {
         </div>
         <h2 className="mt-2 font-display text-4xl font-extrabold sm:text-6xl">CAMPAIGN LOG</h2>
         <p className="mt-2 max-w-lg text-sm font-medium text-[hsl(var(--ink-soft))]">
-          An authentic development journey: from first C# scripts in Guardian's Oath to modular HFSM Metroidvanias and authoritative multiplayer Netcode in Shootopia.
+          An authentic development journey: from first C# scripts in Guardian's Oath to autonomic systems in CTRL+HEART and authoritative multiplayer Netcode in Shootopia.
         </p>
       </div>
 
