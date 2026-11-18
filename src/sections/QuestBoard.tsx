@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Hammer, CheckCircle2, ExternalLink, Swords, Bug, Layers, Github } from 'lucide-react'
+import { X, Hammer, CheckCircle2, Rocket, ExternalLink, Swords, Bug, Layers, Github, Sparkles } from 'lucide-react'
 import { projects, type Project } from '../data/projects'
 import { sfx } from '../lib/sfx'
 
 const statusStyle: Record<Project['status'], string> = {
   'IN DEVELOPMENT': 'bg-[hsl(var(--teal))] text-[hsl(var(--ink))]',
   'COMPLETED': 'bg-[hsl(var(--mustard))] text-[hsl(var(--ink))]',
+  'LAUNCHED (v1.0)': 'bg-[hsl(var(--coral))] text-white',
+  'PLAYABLE SLICE': 'bg-[hsl(var(--teal))] text-[hsl(var(--ink))]',
 }
 
 function Tag({ children, className = '' }: { children: React.ReactNode; className?: string }) {
@@ -77,28 +79,34 @@ function Card({ p, onOpen, big = false }: { p: Project; onOpen: (p: Project) => 
         onOpen(p)
       }}
       onMouseEnter={() => sfx.hover()}
-      whileHover={{ y: -6, rotate: big ? 0.3 : -0.5 }}
+      whileHover={{ y: -6, rotate: big ? 0.2 : -0.5 }}
       whileTap={{ scale: 0.98 }}
       className={`sticker group relative flex flex-col w-full overflow-hidden rounded-2xl bg-white p-0 m-0 text-left cursor-pointer ${
-        big ? 'md:col-span-2 md:row-span-1' : ''
+        big ? 'md:col-span-2 lg:col-span-2 ring-2 ring-[hsl(var(--coral))] shadow-xl' : ''
       }`}
     >
-      <div className={`relative w-full overflow-hidden border-b-[3px] border-[hsl(var(--ink))] bg-[hsl(var(--ink))] ${big ? 'h-56 sm:h-72' : 'h-48'}`}>
+      <div className={`relative w-full overflow-hidden border-b-[3px] border-[hsl(var(--ink))] bg-[hsl(228_45%_10%)] ${big ? 'h-64 sm:h-80 md:h-96' : 'h-52 sm:h-56'}`}>
         {p.status === 'IN DEVELOPMENT' ? (
           <ConstructionCover />
         ) : (
           <img
             src={p.cover}
             alt={p.title}
-            className="block size-full object-cover object-top sm:object-[center_25%] transition-transform duration-500 group-hover:scale-105"
+            className="block size-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           />
         )}
         {/* Status badges overlay spanning top-left and top-right */}
         <div className="pointer-events-none absolute inset-x-2.5 top-2.5 z-10 flex items-center justify-between">
           <div className="pointer-events-auto flex flex-wrap gap-1.5">
-            <Tag className={`${statusStyle[p.status]} flex items-center gap-1`}>
-              {p.status === 'IN DEVELOPMENT' ? <Hammer className="size-3" /> : <CheckCircle2 className="size-3" />}
+            <Tag className={`${statusStyle[p.status] || 'bg-[hsl(var(--mustard))] text-[hsl(var(--ink))]'} flex items-center gap-1`}>
+              {p.status === 'IN DEVELOPMENT' ? (
+                <Hammer className="size-3" />
+              ) : p.status.includes('LAUNCHED') ? (
+                <Rocket className="size-3" />
+              ) : (
+                <CheckCircle2 className="size-3" />
+              )}
               {p.status}
             </Tag>
             <Tag className="bg-white text-[hsl(var(--ink))]">{p.questType}</Tag>
@@ -109,16 +117,29 @@ function Card({ p, onOpen, big = false }: { p: Project; onOpen: (p: Project) => 
           </span>
         </div>
 
+        {/* Featured Main Quest Callout on Big Card */}
+        {big && (
+          <div className="pointer-events-none absolute bottom-3 right-3 z-10">
+            <span className="sticker-sm rounded-lg bg-[hsl(var(--coral))] px-2.5 py-1 font-mono2 text-[10px] font-extrabold text-white shadow-md flex items-center gap-1.5">
+              <Sparkles className="size-3" /> FEATURED MAIN QUEST
+            </span>
+          </div>
+        )}
+
         {/* Holo Cartridge Shine */}
         <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
       </div>
 
-      <div className="p-4 sm:p-5">
+      <div className={`p-4 ${big ? 'sm:p-6' : 'sm:p-5'}`}>
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-xl font-extrabold leading-tight sm:text-2xl">{p.title}</h3>
+          <h3 className={`font-display font-extrabold leading-tight ${big ? 'text-2xl sm:text-3xl lg:text-4xl' : 'text-xl sm:text-2xl'}`}>
+            {p.title}
+          </h3>
           <span className="font-mono2 text-xs font-bold text-[hsl(var(--ink-soft))]">{p.year}</span>
         </div>
-        <p className="mt-1.5 text-sm font-medium leading-snug text-[hsl(var(--ink-soft))]">{p.tagline}</p>
+        <p className={`mt-1.5 font-medium leading-snug text-[hsl(var(--ink-soft))] ${big ? 'text-sm sm:text-base' : 'text-sm'}`}>
+          {p.tagline}
+        </p>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           <Tag className="bg-[hsl(var(--paper-deep))]">{p.engine}</Tag>
@@ -136,6 +157,8 @@ function Card({ p, onOpen, big = false }: { p: Project; onOpen: (p: Project) => 
 }
 
 function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
+  const [isScrolled, setIsScrolled] = useState(false)
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -143,6 +166,17 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const top = e.currentTarget.scrollTop
+    if (top > 25) {
+      if (!isScrolled) setIsScrolled(true)
+    } else {
+      if (isScrolled) setIsScrolled(false)
+    }
+  }
+
+  const isMain = p.questType === 'MAIN QUEST'
 
   return (
     <motion.div
@@ -155,77 +189,150 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
       <motion.div
         layoutId={`card-${p.id}`}
         onClick={(e) => e.stopPropagation()}
-        className="sticker-lg relative my-auto flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-[hsl(var(--paper))]"
+        className={`sticker-lg relative my-auto flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl bg-[hsl(var(--paper))] transition-all duration-300 ${
+          isMain ? 'max-w-6xl ring-2 ring-[hsl(var(--coral))]' : 'max-w-5xl'
+        }`}
       >
-        {/* Modal Cover Banner */}
-        <div className="relative h-48 shrink-0 overflow-hidden border-b-[3px] border-[hsl(var(--ink))] sm:h-64 md:h-72">
+        {/* Modal Cover Image Display with Smooth Collapse on Scroll */}
+        <div
+          onClick={() => {
+            if (isScrolled) setIsScrolled(false)
+          }}
+          className={`relative w-full shrink-0 overflow-hidden border-b-[3px] border-[hsl(var(--ink))] bg-[hsl(228_45%_10%)] flex items-center justify-center transition-all duration-500 ease-in-out cursor-pointer select-none ${
+            isScrolled
+              ? 'h-16 sm:h-20 md:h-24'
+              : isMain
+                ? 'h-[280px] sm:h-[380px] md:h-[440px]'
+                : 'h-[240px] sm:h-[320px] md:h-[380px]'
+          }`}
+        >
           {p.status === 'IN DEVELOPMENT' ? (
             <ConstructionCover isModal />
           ) : (
-            <img src={p.cover} alt={p.title} className="size-full object-cover object-[center_35%]" />
+            <>
+              {/* Blurred ambient background so full image shines without awkward black borders */}
+              <img
+                src={p.cover}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 size-full object-cover blur-2xl opacity-40 scale-110"
+              />
+              {/* Crisp, full, uncropped artwork */}
+              <img
+                src={p.cover}
+                alt={p.title}
+                className={`relative z-10 w-full object-contain transition-all duration-500 ${
+                  isScrolled
+                    ? 'max-h-16 sm:max-h-20 md:max-h-24'
+                    : isMain
+                      ? 'max-h-[280px] sm:max-h-[380px] md:max-h-[440px]'
+                      : 'max-h-[240px] sm:max-h-[320px] md:max-h-[380px]'
+                }`}
+              />
+            </>
           )}
+
+          {/* Quick expand hint pill when collapsed */}
+          {isScrolled && (
+            <div className="absolute inset-0 z-20 flex items-center justify-center bg-[hsl(228_45%_8%/0.65)] hover:bg-[hsl(228_45%_8%/0.5)] transition-colors">
+              <span className="sticker-sm rounded-full bg-[hsl(var(--coral))] px-3 py-1 font-mono2 text-[10px] font-extrabold text-white shadow-md flex items-center gap-1.5">
+                ▲ CLICK TO EXPAND COVER ARTWORK
+              </span>
+            </div>
+          )}
+
+          {/* Close button in top-right */}
           <button
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation()
               sfx.tick()
               onClose()
             }}
-            className="sticker-sm sticker-press absolute right-3.5 top-3.5 z-20 grid size-9 place-items-center rounded-lg bg-white"
+            className="sticker-sm sticker-press absolute right-3.5 top-3.5 z-30 grid size-9 place-items-center rounded-lg bg-white text-[hsl(var(--ink))] hover:bg-[hsl(var(--paper-deep))] shadow-md"
             aria-label="close"
           >
             <X className="size-5" />
           </button>
-          <div className="absolute bottom-3 left-3 z-10 flex flex-wrap gap-2">
-            <Tag className={statusStyle[p.status]}>{p.status}</Tag>
-            <Tag className="bg-white">{p.questType}</Tag>
-            <Tag className="bg-[hsl(var(--ink))] text-[hsl(var(--paper))]">{p.genre}</Tag>
-          </div>
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="overflow-y-auto p-5 sm:p-8">
+        <div
+          onScroll={handleScroll}
+          className="flex-1 overflow-y-auto p-5 sm:p-8 transition-all duration-300"
+        >
+          {/* Badges bar cleanly positioned at top of body */}
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <Tag className={`${statusStyle[p.status] || 'bg-[hsl(var(--mustard))] text-[hsl(var(--ink))]'} flex items-center gap-1 text-[11px]`}>
+              {p.status === 'IN DEVELOPMENT' ? (
+                <Hammer className="size-3.5" />
+              ) : p.status.includes('LAUNCHED') ? (
+                <Rocket className="size-3.5" />
+              ) : (
+                <CheckCircle2 className="size-3.5" />
+              )}
+              {p.status}
+            </Tag>
+            <Tag className="bg-white text-[hsl(var(--ink))] text-[11px]">{p.questType}</Tag>
+            <Tag className="bg-[hsl(var(--ink))] text-[hsl(var(--paper))] text-[11px]">{p.genre}</Tag>
+            <Tag className="bg-[hsl(var(--paper-deep))] text-[hsl(var(--ink))] text-[11px]">{p.category} LAB</Tag>
+          </div>
+
           {/* Header Title & Subtitle */}
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[hsl(var(--ink))] pb-4">
             <div>
-              <h3 className="font-display text-3xl font-extrabold sm:text-4xl">{p.title}</h3>
-              <p className="mt-1 font-mono2 text-xs font-bold text-[hsl(var(--coral))]">
+              <h3 className={`font-display font-extrabold transition-all duration-300 ${
+                isScrolled
+                  ? isMain ? 'text-4xl sm:text-6xl' : 'text-3xl sm:text-5xl'
+                  : isMain ? 'text-3xl sm:text-5xl' : 'text-3xl sm:text-4xl'
+              }`}>
+                {p.title}
+              </h3>
+              <p className="mt-1 font-mono2 text-xs sm:text-sm font-bold text-[hsl(var(--coral))]">
                 {p.genre} — ROLE: {p.role}
               </p>
             </div>
-            <span className="rounded-lg bg-[hsl(var(--paper-deep))] px-3 py-1 font-mono2 text-xs font-extrabold text-[hsl(var(--ink))]">
+            <span className="rounded-lg bg-[hsl(var(--paper-deep))] px-3 py-1 font-mono2 text-xs sm:text-sm font-extrabold text-[hsl(var(--ink))]">
               {p.year} · {p.engine}
             </span>
           </div>
 
-          <p className="mt-4 text-sm sm:text-base font-medium leading-relaxed text-[hsl(var(--ink))]">{p.description}</p>
+          {/* Overview Description with Dynamic Expansion */}
+          <p className={`mt-5 font-medium leading-relaxed text-[hsl(var(--ink))] transition-all duration-300 ${
+            isScrolled ? 'text-base sm:text-lg lg:text-xl' : 'text-sm sm:text-base'
+          }`}>
+            {p.description}
+          </p>
 
           {/* Wide Balanced 2-Column Technical Matrix */}
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+          <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
             {/* Left Column: Systems I Engineered */}
-            <div className="sticker-sm flex flex-col justify-between rounded-xl bg-white p-5">
+            <div className="sticker-sm flex flex-col justify-between rounded-xl bg-white p-5 sm:p-6 shadow-sm">
               <div>
-                <h4 className="mb-3 flex items-center gap-2 font-mono2 text-xs font-bold tracking-widest text-[hsl(var(--coral))]">
-                  <Swords className="size-4" /> SYSTEMS I ENGINEERED
+                <h4 className="mb-4 flex items-center gap-2 font-mono2 text-xs sm:text-sm font-extrabold tracking-widest text-[hsl(var(--coral))]">
+                  <Swords className="size-4 sm:size-5" /> SYSTEMS I ENGINEERED
                 </h4>
-                <ul className="space-y-3 text-xs sm:text-sm font-medium text-[hsl(var(--ink))]">
+                <ul className={`space-y-3.5 font-medium text-[hsl(var(--ink))] transition-all duration-300 ${
+                  isScrolled ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'
+                }`}>
                   {p.built.map((b, i) => {
                     const colonIndex = b.indexOf(':')
                     if (colonIndex !== -1) {
                       const title = b.slice(0, colonIndex)
                       const rest = b.slice(colonIndex + 1)
                       return (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="mt-0.5 text-[hsl(var(--teal))] font-bold">▸</span>
+                        <li key={i} className="flex items-start gap-2.5">
+                          <span className="mt-1 text-[hsl(var(--teal))] font-bold text-sm">▸</span>
                           <div className="leading-relaxed">
-                            <strong className="font-bold text-[hsl(var(--ink))]">{title}:</strong>
-                            <span className="text-[hsl(var(--ink-soft))]">{rest}</span>
+                            <strong className="font-extrabold text-[hsl(var(--ink))]">{title}:</strong>
+                            <span className="text-[hsl(var(--ink))] opacity-90">{rest}</span>
                           </div>
                         </li>
                       )
                     }
                     return (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="mt-0.5 text-[hsl(var(--teal))] font-bold">▸</span>
-                        <span className="leading-relaxed">{b}</span>
+                      <li key={i} className="flex items-start gap-2.5">
+                        <span className="mt-1 text-[hsl(var(--teal))] font-bold text-sm">▸</span>
+                        <span className="leading-relaxed text-[hsl(var(--ink))]">{b}</span>
                       </li>
                     )
                   })}
@@ -234,31 +341,35 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
             </div>
 
             {/* Right Column: Challenge, Tech Matrix & Actions */}
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-5">
               {/* Technical Challenge Conquered */}
-              <div className="sticker-sm rounded-xl bg-[hsl(var(--mustard)/0.25)] p-4">
-                <h4 className="mb-2 flex items-center gap-1.5 font-mono2 text-xs font-bold tracking-widest text-[hsl(var(--ink))]">
-                  <Bug className="size-4 text-[hsl(var(--coral))]" /> CHALLENGE / BUG SOLVED
+              <div className="sticker-sm rounded-xl bg-[hsl(var(--mustard)/0.25)] p-5">
+                <h4 className="mb-2.5 flex items-center gap-1.5 font-mono2 text-xs sm:text-sm font-extrabold tracking-widest text-[hsl(var(--ink))]">
+                  <Bug className="size-4 sm:size-5 text-[hsl(var(--coral))]" /> CHALLENGE / BUG SOLVED
                 </h4>
-                <p className="text-xs sm:text-sm font-medium leading-relaxed text-[hsl(var(--ink))]">{p.challenge}</p>
+                <p className={`font-medium leading-relaxed text-[hsl(var(--ink))] transition-all duration-300 ${
+                  isScrolled ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'
+                }`}>
+                  {p.challenge}
+                </p>
               </div>
 
               {/* Holographic Tech Stack HUD */}
-              <div className="holo scanlines rounded-xl p-4">
-                <h4 className="mb-2.5 flex items-center gap-1.5 font-mono2 text-xs font-bold tracking-widest">
-                  <Layers className="size-3.5" /> TECH MATRIX & TOOLS
+              <div className="holo scanlines rounded-xl p-5">
+                <h4 className="mb-3 flex items-center gap-1.5 font-mono2 text-xs sm:text-sm font-bold tracking-widest">
+                  <Layers className="size-4 text-[hsl(var(--teal-glow))]" /> TECH MATRIX & TOOLS
                 </h4>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {p.tech.map((t) => (
                     <span
                       key={t}
-                      className="rounded border border-[hsl(var(--teal)/0.6)] bg-[hsl(228_45%_14%)] px-2 py-0.5 font-mono2 text-[11px]"
+                      className="rounded-md border border-[hsl(var(--teal)/0.6)] bg-[hsl(228_45%_14%)] px-2.5 py-1 font-mono2 text-xs sm:text-[13px] font-semibold text-[hsl(var(--teal-glow))]"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-                <div className="mt-3 border-t border-[hsl(var(--teal)/0.25)] pt-2 font-mono2 text-[11px] opacity-90 leading-snug">
+                <div className="mt-4 border-t border-[hsl(var(--teal)/0.25)] pt-3 font-mono2 text-xs sm:text-sm opacity-95 leading-relaxed">
                   <strong className="text-[hsl(var(--coral))] font-bold">OUTCOME:</strong> {p.outcome}
                 </div>
               </div>
@@ -272,9 +383,9 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
                     rel="noreferrer"
                     onMouseEnter={() => sfx.hover()}
                     onClick={() => sfx.coin()}
-                    className="sticker-sm sticker-hover sticker-press inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[hsl(var(--mustard))] px-4 py-2.5 font-mono2 text-xs font-bold"
+                    className="sticker-sm sticker-hover sticker-press inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[hsl(var(--mustard))] px-5 py-3 font-mono2 text-xs sm:text-sm font-extrabold shadow-sm"
                   >
-                    PLAY PLAYABLE DEMO <ExternalLink className="size-3.5" />
+                    PLAY ON ITCH.IO <ExternalLink className="size-4" />
                   </a>
                 )}
                 {p.github && (
@@ -284,9 +395,9 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
                     rel="noreferrer"
                     onMouseEnter={() => sfx.hover()}
                     onClick={() => sfx.tick()}
-                    className="sticker-sm sticker-hover sticker-press inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 font-mono2 text-xs font-bold hover:bg-[hsl(var(--paper-deep))]"
+                    className="sticker-sm sticker-hover sticker-press inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-mono2 text-xs sm:text-sm font-extrabold hover:bg-[hsl(var(--paper-deep))] shadow-sm"
                   >
-                    <Github className="size-3.5" /> VIEW SOURCE REPOSITORY (GITHUB) ↗
+                    <Github className="size-4" /> VIEW GITHUB REPO ↗
                   </a>
                 )}
               </div>
@@ -302,15 +413,17 @@ export default function QuestBoard() {
   const [open, setOpen] = useState<Project | null>(null)
   const [filter, setFilter] = useState<'ALL' | 'MAIN' | '2D' | '3D'>('ALL')
 
+  const mainCount = projects.filter((p) => p.questType === 'MAIN QUEST' || p.category === 'MAIN').length
+  const count2D = projects.filter((p) => p.category === '2D').length
+  const count3D = projects.filter((p) => p.category === '3D').length
+
   const filteredProjects = projects.filter((p) => {
     if (filter === 'ALL') return true
-    if (filter === 'MAIN') return p.category === 'MAIN'
+    if (filter === 'MAIN') return p.questType === 'MAIN QUEST' || p.category === 'MAIN'
     if (filter === '2D') return p.category === '2D'
     if (filter === '3D') return p.category === '3D'
     return true
   })
-
-  const wipProject = projects.find((p) => p.status === 'IN DEVELOPMENT')
 
   return (
     <section id="quests" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 py-24">
@@ -339,9 +452,9 @@ export default function QuestBoard() {
               }`}
             >
               {cat === 'ALL' && `ALL QUESTS (${projects.length})`}
-              {cat === 'MAIN' && '⚔️ MAIN QUEST (1)'}
-              {cat === '2D' && '🛡️ 2D PROTOTYPES (2)'}
-              {cat === '3D' && '🚀 3D PROTOTYPES (2)'}
+              {cat === 'MAIN' && (mainCount === 1 ? '⚔️ MAIN QUEST (1)' : `⚔️ MAIN QUESTS (${mainCount})`)}
+              {cat === '2D' && `🛡️ 2D PROTOTYPES (${count2D})`}
+              {cat === '3D' && `🚀 3D PROTOTYPES (${count3D})`}
             </button>
           ))}
         </div>
@@ -350,7 +463,7 @@ export default function QuestBoard() {
       {/* Grid of Cartridges */}
       <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProjects.map((p) => {
-          const isBig = p.id === wipProject?.id && filter === 'ALL'
+          const isBig = p.questType === 'MAIN QUEST' && (filter === 'ALL' || filter === 'MAIN')
           return <Card key={p.id} p={p} onOpen={setOpen} big={isBig} />
         })}
       </motion.div>
