@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Hammer, CheckCircle2, Rocket, ExternalLink, Swords, Bug, Layers, Github, Sparkles } from 'lucide-react'
 import { projects, type Project } from '../data/projects'
@@ -158,6 +158,10 @@ function Card({ p, onOpen, big = false }: { p: Project; onOpen: (p: Project) => 
 
 function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
   const [isScrolled, setIsScrolled] = useState(false)
+  const bodyRef = useRef<HTMLDivElement>(null)
+  const suppressScrollCollapseRef = useRef(false)
+  const suppressExpandUntilRef = useRef(0)
+  const scrollResetTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -167,20 +171,74 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  useEffect(() => {
+    const html = document.documentElement
+    const body = document.body
+    const prevHtmlOverflow = html.style.overflow
+    const prevBodyOverflow = body.style.overflow
+    const prevBodyPaddingRight = body.style.paddingRight
+    const scrollbarWidth = window.innerWidth - html.clientWidth
+
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`
+    }
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow
+      body.style.overflow = prevBodyOverflow
+      body.style.paddingRight = prevBodyPaddingRight
+      if (scrollResetTimerRef.current) {
+        window.clearTimeout(scrollResetTimerRef.current)
+      }
+    }
+  }, [])
+
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const top = e.currentTarget.scrollTop
+    if (suppressScrollCollapseRef.current) {
+      if (top <= 5) {
+        suppressScrollCollapseRef.current = false
+        if (scrollResetTimerRef.current) {
+          window.clearTimeout(scrollResetTimerRef.current)
+          scrollResetTimerRef.current = null
+        }
+      }
+      return
+    }
+
     if (top > 25) {
-      if (!isScrolled) setIsScrolled(true)
-    } else {
+      if (!isScrolled) {
+        suppressExpandUntilRef.current = Date.now() + 600
+        setIsScrolled(true)
+      }
+    } else if (top <= 5 && Date.now() >= suppressExpandUntilRef.current) {
       if (isScrolled) setIsScrolled(false)
     }
+  }
+
+  const handleExpandCover = () => {
+    if (!isScrolled) return
+    sfx.tick()
+    suppressScrollCollapseRef.current = true
+    suppressExpandUntilRef.current = 0
+    if (scrollResetTimerRef.current) {
+      window.clearTimeout(scrollResetTimerRef.current)
+    }
+    scrollResetTimerRef.current = window.setTimeout(() => {
+      suppressScrollCollapseRef.current = false
+      scrollResetTimerRef.current = null
+    }, 750)
+    setIsScrolled(false)
+    bodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const isMain = p.questType === 'MAIN QUEST'
 
   return (
     <motion.div
-      className="fixed inset-0 z-[80] grid place-items-center overflow-y-auto bg-[hsl(228_45%_8%/0.85)] p-4 sm:p-6 backdrop-blur-sm"
+      className="fixed inset-0 z-[80] grid place-items-center overflow-hidden overscroll-contain bg-[hsl(228_45%_8%/0.85)] p-4 sm:p-6 backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -195,10 +253,10 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
       >
         {/* Modal Cover Image Display with Smooth Collapse on Scroll */}
         <div
-          onClick={() => {
-            if (isScrolled) setIsScrolled(false)
-          }}
-          className={`relative w-full shrink-0 overflow-hidden border-b-[3px] border-[hsl(var(--ink))] bg-[hsl(228_45%_10%)] flex items-center justify-center transition-all duration-500 ease-in-out cursor-pointer select-none ${
+          onClick={handleExpandCover}
+          className={`relative w-full shrink-0 overflow-hidden border-b-[3px] border-[hsl(var(--ink))] bg-[hsl(228_45%_10%)] flex items-center justify-center transition-all duration-500 ease-in-out select-none ${
+            isScrolled ? 'cursor-pointer ' : ''
+          }${
             isScrolled
               ? 'h-16 sm:h-20 md:h-24'
               : isMain
@@ -234,11 +292,19 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
 
           {/* Quick expand hint pill when collapsed */}
           {isScrolled && (
-            <div className="absolute inset-0 z-20 flex items-center justify-center bg-[hsl(228_45%_8%/0.65)] hover:bg-[hsl(228_45%_8%/0.5)] transition-colors">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                handleExpandCover()
+              }}
+              aria-label="Scroll to top and expand cover artwork"
+              className="absolute inset-0 z-20 flex items-center justify-center bg-[hsl(228_45%_8%/0.65)] hover:bg-[hsl(228_45%_8%/0.5)] transition-colors cursor-pointer"
+            >
               <span className="sticker-sm rounded-full bg-[hsl(var(--coral))] px-3 py-1 font-mono2 text-[10px] font-extrabold text-white shadow-md flex items-center gap-1.5">
                 ▲ CLICK TO EXPAND COVER ARTWORK
               </span>
-            </div>
+            </button>
           )}
 
           {/* Close button in top-right */}
@@ -257,8 +323,15 @@ function CaseStudy({ p, onClose }: { p: Project; onClose: () => void }) {
 
         {/* Modal Scrollable Body */}
         <div
+          ref={bodyRef}
           onScroll={handleScroll}
-          className="flex-1 overflow-y-auto p-5 sm:p-8 transition-all duration-300"
+          onWheel={() => {
+            suppressScrollCollapseRef.current = false
+          }}
+          onTouchStart={() => {
+            suppressScrollCollapseRef.current = false
+          }}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8 transition-all duration-300"
         >
           {/* Badges bar cleanly positioned at top of body */}
           <div className="mb-3 flex flex-wrap items-center gap-2">

@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Camera, Sparkles, User, RotateCcw } from 'lucide-react'
 import { sfx } from '../lib/sfx'
@@ -23,23 +23,20 @@ export default function PhotoFrame({
   label = 'PLAYER 1',
   caption = 'SARTHAK KANADE',
   subcaption = 'GAMEPLAY PROGRAMMER',
-  allowUpload = true,
+  allowUpload = false,
 }: PhotoFrameProps) {
-  const [photoSrc, setPhotoSrc] = useState<string | null>(src || null)
+  const [uploadedPhoto, setUploadedPhoto] = useState<string | null>(() => {
+    if (!allowUpload || src) return null
+    try {
+      return localStorage.getItem(STORAGE_KEY)
+    } catch {
+      return null
+    }
+  })
   const [isHovered, setIsHovered] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  // Load persisted custom photo from localStorage if available
-  useEffect(() => {
-    if (src) {
-      setPhotoSrc(src)
-      return
-    }
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      setPhotoSrc(saved)
-    }
-  }, [src])
+  const photoSrc = src || uploadedPhoto
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -49,7 +46,7 @@ export default function PhotoFrame({
     reader.onload = (event) => {
       const result = event.target?.result as string
       if (result) {
-        setPhotoSrc(result)
+        setUploadedPhoto(result)
         try {
           localStorage.setItem(STORAGE_KEY, result)
         } catch {
@@ -63,7 +60,7 @@ export default function PhotoFrame({
 
   const handleReset = (e: React.MouseEvent) => {
     e.stopPropagation()
-    setPhotoSrc(src || null)
+    setUploadedPhoto(null)
     localStorage.removeItem(STORAGE_KEY)
     sfx.tick()
     if (fileInputRef.current) fileInputRef.current.value = ''
@@ -91,14 +88,14 @@ export default function PhotoFrame({
       {/* Polaroid Sticker Frame */}
       <motion.div
         whileHover={{ scale: 1.03, rotate: 0 }}
-        whileTap={{ scale: 0.98 }}
+        whileTap={allowUpload ? { scale: 0.98 } : undefined}
         onMouseEnter={() => {
           setIsHovered(true)
           sfx.hover()
         }}
         onMouseLeave={() => setIsHovered(false)}
-        onClick={triggerUpload}
-        className={`group relative cursor-pointer rounded-2xl border-[3px] border-[hsl(var(--ink))] bg-white p-2.5 pb-3 shadow-[5px_5px_0_hsl(var(--ink))] transition-transform duration-200 sm:p-3 sm:pb-3.5 rotate-2`}
+        onClick={allowUpload ? triggerUpload : undefined}
+        className={`group relative ${allowUpload ? 'cursor-pointer' : ''} rounded-2xl border-[3px] border-[hsl(var(--ink))] bg-white p-2.5 pb-3 shadow-[5px_5px_0_hsl(var(--ink))] transition-transform duration-200 sm:p-3 sm:pb-3.5 rotate-2`}
       >
         {/* Top Tape Sticker / Header Badge */}
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 rounded-md border-2 border-[hsl(var(--ink))] bg-[hsl(var(--mustard))] px-2 py-0.5 font-mono2 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[hsl(var(--ink))] shadow-[2px_2px_0_hsl(var(--ink))] whitespace-nowrap">

@@ -163,17 +163,19 @@ export default function Contact() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.4 + i * 0.08 }}
-                  className="group flex flex-col justify-between rounded-xl border-2 border-[hsl(var(--teal)/0.5)] bg-[hsl(228_45%_12%)] p-3.5 font-mono2 text-xs font-bold tracking-wider text-[hsl(var(--teal-glow))] transition-all hover:border-[hsl(var(--coral))] hover:bg-[hsl(228_45%_18%)] hover:shadow-lg"
+                  className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border-2 border-[hsl(var(--teal)/0.5)] bg-[hsl(228_45%_12%)] p-3 sm:p-3.5 font-mono2 text-xs font-bold text-[hsl(var(--teal-glow))] transition-all hover:border-[hsl(var(--coral))] hover:bg-[hsl(228_45%_18%)] hover:shadow-lg"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="grid size-7 place-items-center rounded-lg bg-[hsl(228_45%_20%)]">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-[hsl(228_45%_20%)]">
                         {icons[link.label]}
                       </span>
-                      <span className="text-sm text-white">{link.label.toUpperCase()}</span>
+                      <span className="truncate text-xs sm:text-[13px] tracking-normal text-white">
+                        {link.label.toUpperCase()}
+                      </span>
                     </div>
                     {link.badge && (
-                      <span className="rounded bg-[hsl(228_45%_22%)] px-1.5 py-0.5 text-[9px] font-bold text-[hsl(var(--mustard))] border border-[hsl(var(--mustard)/0.3)]">
+                      <span className="shrink-0 rounded bg-[hsl(228_45%_22%)] px-1.5 py-0.5 text-[8.5px] font-bold tracking-normal text-[hsl(var(--mustard))] border border-[hsl(var(--mustard)/0.3)]">
                         {link.badge}
                       </span>
                     )}
@@ -181,9 +183,9 @@ export default function Contact() {
                   <span className="mt-2 text-[10px] font-normal leading-tight text-[hsl(var(--teal-glow)/0.75)]">
                     {link.desc}
                   </span>
-                  <div className="mt-3 flex items-center justify-between border-t border-[hsl(var(--teal)/0.2)] pt-2 text-[10px] text-[hsl(var(--mustard))]">
-                    <span>CONNECT ↗</span>
-                    <span className="opacity-0 transition-opacity group-hover:opacity-100 text-[hsl(var(--coral))] font-bold">
+                  <div className="mt-3 flex items-center justify-between gap-1 border-t border-[hsl(var(--teal)/0.2)] pt-2 text-[10px] text-[hsl(var(--mustard))]">
+                    <span className="whitespace-nowrap">CONNECT ↗</span>
+                    <span className="whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 text-[hsl(var(--coral))] font-bold">
                       ◂ ACTIVE
                     </span>
                   </div>
